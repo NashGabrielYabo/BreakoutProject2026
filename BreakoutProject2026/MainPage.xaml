@@ -7,12 +7,13 @@
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
-            
+
             <Image
                 Source="cat.png"
-                HeightRequest="185"
+                HeightRequest="125"
                 Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a submarine number ten" />
+                SemanticProperties.Description="cat ball"
+                x:Name="playerBall"/>
 
         </VerticalStackLayout>
     </ScrollView>
