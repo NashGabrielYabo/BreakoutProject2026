@@ -2,23 +2,33 @@
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+
+        int _score = 0;
+        int _gameTime = 0;
+        int velocityX = 0;
+        int velocityY = 0;
+        IDispatcherTimer _gameTimer;
+        bool _gameRunning = false;
 
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        private void StartGame()
         {
-            count++;
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
         }
+
+        private void EndGame()
+        {
+
+        }
+
+        private void GameTick(object sender, EventArgs e)
+        {
+            _gameTime += 1;
+        }
+
     }
 }
