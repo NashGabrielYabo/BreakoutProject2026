@@ -3,19 +3,41 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BreakoutProject2026.MainPage">
 
-    <ScrollView>
+    <Border Stroke="#C49B33"
+StrokeThickness="4"
+Background="Black"
+HorizontalOptions="Center">
+
+        <ScrollView>
+
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
 
-            <Image
+            <Label Text="Placeholder"
+                   FontSize="16"
+                   x:Name="playerPosition"
+                   Margin="600,0,0,0"
+                   TextColor="White"></Label>
+
+                <Image
                 Source="cat.png"
-                HeightRequest="125"
+                HeightRequest="32"
                 Aspect="AspectFit"
                 SemanticProperties.Description="cat ball"
                 x:Name="playerBall"/>
 
-        </VerticalStackLayout>
+                <Rectangle 
+                 Fill="White"
+                 WidthRequest="125"
+                 HeightRequest="25"
+                 HorizontalOptions="Center"
+                 x:Name="Paddle"/>
+
+            </VerticalStackLayout>
+        
     </ScrollView>
+
+    </Border>
 
 </ContentPage>

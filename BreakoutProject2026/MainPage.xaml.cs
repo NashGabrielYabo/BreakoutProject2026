@@ -5,8 +5,9 @@
 
         int _score = 0;
         int _gameTime = 0;
-        int velocityX = 10;
-        int velocityY = 10;
+        int _gameSpeed = 2;
+        int velocityX = 20;
+        int velocityY = 20;
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
 
@@ -17,6 +18,8 @@
             _gameTimer = Dispatcher.CreateTimer();
             _gameTimer.Interval = System.TimeSpan.FromMilliseconds(100);
             _gameTimer.Tick += GameTick;
+
+            Paddle.TranslateToAsync(0, 500, 0);
 
             StartGame();
         }
@@ -44,17 +47,23 @@
         }
 
         private void GameTick(object sender, EventArgs e)
-        {
-            _gameTime += 1;
-            playerBall.TranslateToAsync(playerBall.TranslationX + velocityX, playerBall.TranslationY + velocityY, 100);
 
-            if (playerBall.TranslationX > 500 || playerBall.TranslationX < -500)
+
+        {
+
+            playerPosition.Text = "X: " + playerBall.TranslationX + ", Y: " + playerBall.TranslationY;
+
+            if (playerBall.TranslationX > 680 || playerBall.TranslationX < -680)
             {
                 BounceProtoype("X");
-            } else if (playerBall.TranslationY > 100 || playerBall.TranslationY < -500)
+            }
+            else if (playerBall.TranslationY > 560 || playerBall.TranslationY < -0)
             {
                 BounceProtoype("Y");
             }
+
+            _gameTime += 1;
+            playerBall.TranslateToAsync((playerBall.TranslationX + (velocityX * _gameSpeed)), (playerBall.TranslationY + (velocityY * _gameSpeed)), 100);
 
         }
 
