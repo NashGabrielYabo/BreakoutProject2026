@@ -11,8 +11,8 @@ namespace BreakoutProject2026
         int _score = 0;
         int _gameTime = 0;
         int _gameSpeed = 2;
-        int velocityX = 20;
-        int velocityY = 20;
+        int velocityX = 10;
+        int velocityY = 10;
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
@@ -22,7 +22,7 @@ namespace BreakoutProject2026
             InitializeComponent();
 
             _gameTimer = Dispatcher.CreateTimer();
-            _gameTimer.Interval = System.TimeSpan.FromMilliseconds(100);
+            _gameTimer.Interval = System.TimeSpan.FromMilliseconds(20);
             _gameTimer.Tick += GameTick;
 
             Paddle.TranslateToAsync(0, 500, 0);
@@ -69,23 +69,28 @@ namespace BreakoutProject2026
                 BounceProtoype("Y");
             }
 
-            Paddle.TranslationX = paddleXAdjustment;
+            Paddle.TranslationX = Paddle.TranslationX + (paddleXAdjustment * _gameSpeed);
             Paddle.TranslationY = 500;
 
             _gameTime += 1;
 
-            playerBall.TranslateToAsync((playerBall.TranslationX + (velocityX * _gameSpeed)), (playerBall.TranslationY + (velocityY * _gameSpeed)), 100);
+            playerBall.TranslateToAsync((playerBall.TranslationX + (velocityX * _gameSpeed)), (playerBall.TranslationY + (velocityY * _gameSpeed)), 1);
 
         }
 
-        private void LeftButton_Clicked(object sender, EventArgs e)
+        private void LeftButton_Pressed(object sender, EventArgs e)
         {
-            paddleXAdjustment -= 5;
+            paddleXAdjustment = -25;
         }
 
-        private void RightButton_Clicked(object sender, EventArgs e)
+        private void Button_Released(object sender, EventArgs e)
         {
-            paddleXAdjustment += 5;
+            paddleXAdjustment = 0;
+        }
+
+        private void RightButton_Pressed(object sender, EventArgs e)
+        {
+            paddleXAdjustment += 25;
         }
     }
 }

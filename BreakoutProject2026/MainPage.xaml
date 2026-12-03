@@ -35,11 +35,25 @@ HorizontalOptions="Center">
                  HorizontalOptions="Center"
                  x:Name="Paddle"/>
 
-                <Button Text="Left"
-          WidthRequest="45"
-          HeightRequest="250"
-          HorizontalOptions="Start"
-          Clicked="LeftButton_Clicked"/>
+                <HorizontalStackLayout>
+                    
+                    <Button Text="Left"
+                         WidthRequest="60"
+                        HeightRequest="250"
+                         HorizontalOptions="Start"
+                         Pressed="LeftButton_Pressed"
+                         Released="Button_Released"/>
+
+                    <Button Text="Right"
+                        WidthRequest="60"
+                        HeightRequest="250"
+                            TranslationX="1200"
+                        HorizontalOptions="End"
+                         Pressed="RightButton_Pressed"
+                        Released="Button_Released"/>
+
+
+                </HorizontalStackLayout>
 
             </VerticalStackLayout>
 
