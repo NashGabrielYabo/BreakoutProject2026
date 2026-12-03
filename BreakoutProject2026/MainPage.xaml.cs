@@ -69,21 +69,23 @@ namespace BreakoutProject2026
                 BounceProtoype("Y");
             }
 
+            Paddle.TranslationX = paddleXAdjustment;
+            Paddle.TranslationY = 500;
+
             _gameTime += 1;
-            
-            //Paddle.TranslateToAsync(,500, 0);
+
             playerBall.TranslateToAsync((playerBall.TranslationX + (velocityX * _gameSpeed)), (playerBall.TranslationY + (velocityY * _gameSpeed)), 100);
 
         }
 
         private void LeftButton_Clicked(object sender, EventArgs e)
         {
-
+            paddleXAdjustment -= 5;
         }
 
         private void RightButton_Clicked(object sender, EventArgs e)
         {
-
+            paddleXAdjustment += 5;
         }
     }
 }
