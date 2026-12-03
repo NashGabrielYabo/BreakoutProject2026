@@ -10,11 +10,11 @@ HorizontalOptions="Center">
 
         <ScrollView>
 
-        <VerticalStackLayout
+            <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
 
-            <Label Text="Placeholder"
+                <Label Text="Placeholder"
                    FontSize="16"
                    x:Name="playerPosition"
                    Margin="600,0,0,0"
@@ -35,8 +35,8 @@ HorizontalOptions="Center">
                  x:Name="Paddle"/>
 
             </VerticalStackLayout>
-        
-    </ScrollView>
+
+        </ScrollView>
 
     </Border>
 
