@@ -14,6 +14,7 @@ HorizontalOptions="Center">
             Padding="30,0"
             Spacing="25">
 
+
                 <Label Text="Placeholder"
                    FontSize="16"
                    x:Name="playerPosition"
@@ -33,6 +34,12 @@ HorizontalOptions="Center">
                  HeightRequest="25"
                  HorizontalOptions="Center"
                  x:Name="Paddle"/>
+
+                <Button Text="Left"
+          WidthRequest="45"
+          HeightRequest="250"
+          HorizontalOptions="Start"
+          Clicked="LeftButton_Clicked"/>
 
             </VerticalStackLayout>
 

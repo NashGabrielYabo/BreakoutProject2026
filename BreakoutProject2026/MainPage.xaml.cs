@@ -1,4 +1,9 @@
-﻿namespace BreakoutProject2026
+﻿using System;
+using System.Runtime.InteropServices;
+using System.Drawing;
+using System.Threading;
+
+namespace BreakoutProject2026
 {
     public partial class MainPage : ContentPage
     {
@@ -8,6 +13,7 @@
         int _gameSpeed = 2;
         int velocityX = 20;
         int velocityY = 20;
+        int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
 
@@ -53,6 +59,7 @@
 
             playerPosition.Text = "X: " + playerBall.TranslationX + ", Y: " + playerBall.TranslationY;
 
+
             if (playerBall.TranslationX > 680 || playerBall.TranslationX < -680)
             {
                 BounceProtoype("X");
@@ -63,9 +70,20 @@
             }
 
             _gameTime += 1;
+            
+            //Paddle.TranslateToAsync(,500, 0);
             playerBall.TranslateToAsync((playerBall.TranslationX + (velocityX * _gameSpeed)), (playerBall.TranslationY + (velocityY * _gameSpeed)), 100);
 
         }
 
+        private void LeftButton_Clicked(object sender, EventArgs e)
+        {
+
+        }
+
+        private void RightButton_Clicked(object sender, EventArgs e)
+        {
+
+        }
     }
 }
