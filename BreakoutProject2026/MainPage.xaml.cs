@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
-using System.Drawing;
+using Microsoft.Maui.Controls.Shapes;
 using System.Threading;
 
 namespace BreakoutProject2026
@@ -17,15 +17,25 @@ namespace BreakoutProject2026
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
 
+        bool _setPaddle = false;
+        Rectangle CurrentPaddle;
+        Paddle paddleHandeller = new Paddle();
+
+
         public MainPage()
         {
             InitializeComponent();
 
+            var PaddleObject = paddleHandeller.CreatePaddle();
+            CurrentPaddle = PaddleObject;
+            GameView.Children.Add(PaddleObject);
+            _setPaddle = true;
+
+            PaddleObject.TranslateToAsync(0, 500, 0);
+
             _gameTimer = Dispatcher.CreateTimer();
             _gameTimer.Interval = System.TimeSpan.FromMilliseconds(20);
             _gameTimer.Tick += GameTick;
-
-            Paddle.TranslateToAsync(0, 500, 0);
 
             StartGame();
         }
@@ -69,8 +79,10 @@ namespace BreakoutProject2026
                 BounceProtoype("Y");
             }
 
-            Paddle.TranslationX = Paddle.TranslationX + (paddleXAdjustment * _gameSpeed);
-            Paddle.TranslationY = 500;
+            if (_setPaddle)
+            {
+                paddleHandeller.MovePaddle(CurrentPaddle, paddleXAdjustment, _gameSpeed);
+            }
 
             _gameTime += 1;
 

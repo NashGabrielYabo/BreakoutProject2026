@@ -12,7 +12,8 @@ HorizontalOptions="Center">
 
             <VerticalStackLayout
             Padding="30,0"
-            Spacing="25">
+            Spacing="25"
+                x:Name="GameView">
 
 
                 <Label Text="Placeholder"
@@ -27,13 +28,6 @@ HorizontalOptions="Center">
                 Aspect="AspectFit"
                 SemanticProperties.Description="cat ball"
                 x:Name="playerBall"/>
-
-                <Rectangle 
-                 Fill="White"
-                 WidthRequest="125"
-                 HeightRequest="25"
-                 HorizontalOptions="Center"
-                 x:Name="Paddle"/>
 
                 <HorizontalStackLayout>
                     
