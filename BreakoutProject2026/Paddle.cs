@@ -22,7 +22,15 @@ namespace BreakoutProject2026
         public void MovePaddle(Rectangle PaddleObj, int paddleXAdjustment, int _gameSpeed)
         {
             PaddleObj.TranslationX = PaddleObj.TranslationX + (paddleXAdjustment * _gameSpeed);
-            PaddleObj.TranslationY = 250;
+            PaddleObj.TranslationY = 350;
+        }
+
+
+
+
+        public void CheckPaddleCollision(Rectangle PaddleObj, Rectangle BallHitBox)
+        {
+            
         }
 
     }

@@ -10,8 +10,7 @@ HorizontalOptions="Center">
 
         <ScrollView>
             <AbsoluteLayout
-                x:Name="GameView"
-                ChildAdded="GameView_ChildAdded">
+                x:Name="GameView">
 
                 <Label Text="Placeholder"
                    FontSize="16"
@@ -26,6 +25,7 @@ HorizontalOptions="Center">
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 HeightRequest="32"
                 Aspect="AspectFit"
+                
                 SemanticProperties.Description="cat ball"
                 x:Name="playerBall"/>
 

@@ -15,7 +15,7 @@ namespace BreakoutProject2026
         int velocityX = 10;
         int velocityY = 10;
         int wallsWidth = 680;
-        int wallsHeight = 260;
+        int wallsHeight = 380;
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
@@ -89,6 +89,8 @@ namespace BreakoutProject2026
             if (_setPaddle)
             {
                 paddleHandeller.MovePaddle(CurrentPaddle, paddleXAdjustment, _gameSpeed);
+
+                playerPosition.Text = playerPosition.Text + "/ Paddle X: " + CurrentPaddle.TranslationX + ", Y: " + CurrentPaddle.TranslationY;
             }
 
             _gameTime += 1;
@@ -97,10 +99,7 @@ namespace BreakoutProject2026
 
         }
 
-        private void GameView_ChildAdded(object sender, ElementEventArgs e)
-        {
-           
-        }
+        
 
         private void LeftButton_Pressed(object sender, EventArgs e)
         {
