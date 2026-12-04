@@ -9,14 +9,11 @@ Background="Black"
 HorizontalOptions="Center">
 
         <ScrollView>
-
-            <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25"
+            <AbsoluteLayout
                 x:Name="GameView">
 
 
-                <Label Text="Placeholder"
+            <Label Text="Placeholder"
                    FontSize="16"
                    x:Name="playerPosition"
                    Margin="600,0,0,0"
@@ -29,28 +26,24 @@ HorizontalOptions="Center">
                 SemanticProperties.Description="cat ball"
                 x:Name="playerBall"/>
 
-                <HorizontalStackLayout>
-                    
-                    <Button Text="Left"
-                         WidthRequest="60"
+                <Button Text="Left"
+                        AbsoluteLayout.LayoutBounds="0,0.5,25,100"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        WidthRequest="60"
                         HeightRequest="250"
                          HorizontalOptions="Start"
                          Pressed="LeftButton_Pressed"
                          Released="Button_Released"/>
 
-                    <Button Text="Right"
+                <Button Text="Right"
+                        AbsoluteLayout.LayoutBounds="1,0.5,25,100"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
                         WidthRequest="60"
                         HeightRequest="250"
-                            TranslationX="1200"
-                        HorizontalOptions="End"
                          Pressed="RightButton_Pressed"
                         Released="Button_Released"/>
 
-
-                </HorizontalStackLayout>
-
-            </VerticalStackLayout>
-
+            </AbsoluteLayout>
         </ScrollView>
 
     </Border>
