@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 using Microsoft.Maui.Controls.Shapes;
+using Microsoft.Maui.Controls;
 using System.Threading;
 
 namespace BreakoutProject2026
@@ -13,6 +14,8 @@ namespace BreakoutProject2026
         int _gameSpeed = 2;
         int velocityX = 10;
         int velocityY = 10;
+        int wallsWidth = 680;
+        int wallsHeight = 260;
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
@@ -28,6 +31,10 @@ namespace BreakoutProject2026
 
             var PaddleObject = paddleHandeller.CreatePaddle();
             CurrentPaddle = PaddleObject;
+
+            GameView.SetLayoutBounds(CurrentPaddle, new Rect(0.5, 0.5, 125, 25));
+            GameView.SetLayoutFlags(CurrentPaddle, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
+
             GameView.Children.Add(PaddleObject);
             _setPaddle = true;
 
@@ -70,11 +77,11 @@ namespace BreakoutProject2026
             playerPosition.Text = "X: " + playerBall.TranslationX + ", Y: " + playerBall.TranslationY;
 
 
-            if (playerBall.TranslationX > 680 || playerBall.TranslationX < -680)
+            if (playerBall.TranslationX > wallsWidth || playerBall.TranslationX < -wallsWidth)
             {
                 BounceProtoype("X");
             }
-            else if (playerBall.TranslationY > 560 || playerBall.TranslationY < -0)
+            else if (playerBall.TranslationY > wallsHeight || playerBall.TranslationY < -wallsHeight)
             {
                 BounceProtoype("Y");
             }
@@ -88,6 +95,11 @@ namespace BreakoutProject2026
 
             playerBall.TranslateToAsync((playerBall.TranslationX + (velocityX * _gameSpeed)), (playerBall.TranslationY + (velocityY * _gameSpeed)), 1);
 
+        }
+
+        private void GameView_ChildAdded(object sender, ElementEventArgs e)
+        {
+           
         }
 
         private void LeftButton_Pressed(object sender, EventArgs e)
@@ -104,5 +116,6 @@ namespace BreakoutProject2026
         {
             paddleXAdjustment += 25;
         }
+
     }
 }

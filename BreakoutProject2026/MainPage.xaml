@@ -10,17 +10,20 @@ HorizontalOptions="Center">
 
         <ScrollView>
             <AbsoluteLayout
-                x:Name="GameView">
+                x:Name="GameView"
+                ChildAdded="GameView_ChildAdded">
 
-
-            <Label Text="Placeholder"
+                <Label Text="Placeholder"
                    FontSize="16"
+                   AbsoluteLayout.LayoutBounds="0.5,0.1,160,160"
+                   AbsoluteLayout.LayoutFlags="PositionProportional"
                    x:Name="playerPosition"
-                   Margin="600,0,0,0"
                    TextColor="White"></Label>
 
                 <Image
                 Source="cat.png"
+               AbsoluteLayout.LayoutBounds="0.5,0.5,35,35"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
                 HeightRequest="32"
                 Aspect="AspectFit"
                 SemanticProperties.Description="cat ball"
@@ -29,8 +32,8 @@ HorizontalOptions="Center">
                 <Button Text="Left"
                         AbsoluteLayout.LayoutBounds="0,0.5,25,100"
                         AbsoluteLayout.LayoutFlags="PositionProportional"
-                        WidthRequest="60"
-                        HeightRequest="250"
+                        WidthRequest="100"
+                        HeightRequest="350"
                          HorizontalOptions="Start"
                          Pressed="LeftButton_Pressed"
                          Released="Button_Released"/>
@@ -38,8 +41,8 @@ HorizontalOptions="Center">
                 <Button Text="Right"
                         AbsoluteLayout.LayoutBounds="1,0.5,25,100"
                         AbsoluteLayout.LayoutFlags="PositionProportional"
-                        WidthRequest="60"
-                        HeightRequest="250"
+                        WidthRequest="100"
+                        HeightRequest="350"
                          Pressed="RightButton_Pressed"
                         Released="Button_Released"/>
 
