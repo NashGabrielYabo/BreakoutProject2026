@@ -7,6 +7,10 @@ namespace BreakoutProject2026
     {
 
         public Rectangle paddleObj { get; private set; }
+        public double X { get; private set; }
+        public double Y { get; private set; }
+        public double Width { get; private set; } = 125;
+        public double Height { get; private set; } = 25;
 
         public Paddle()
         {
@@ -14,11 +18,16 @@ namespace BreakoutProject2026
             paddleObj = new Rectangle
             {
                 Fill = new SolidColorBrush(Colors.White),
-                WidthRequest = 125,
-                HeightRequest = 25,
+                WidthRequest = Width,
+                HeightRequest = Height,
                 HorizontalOptions = LayoutOptions.Center
             };
 
+        }
+
+        public Rect CollisionHitbox
+        {
+            get { return new Rect(X, Y, Width, Height); }
         }
 
         public void MovePaddle(int paddleXAdjustment, int _gameSpeed)
@@ -27,13 +36,6 @@ namespace BreakoutProject2026
             paddleObj.TranslationY = 0;
         }
 
-
-
-
-        public void CheckPaddleCollision(Rectangle PaddleObj, Rectangle BallHitBox)
-        {
-            
-        }
 
     }
 }

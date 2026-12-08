@@ -22,6 +22,7 @@ namespace BreakoutProject2026
 
         bool _setPaddle = false;
         Paddle PlayerPaddle;
+        Ball playerBall;
 
 
         public MainPage()
@@ -29,6 +30,9 @@ namespace BreakoutProject2026
             InitializeComponent();
 
             PlayerPaddle = new Paddle();
+            playerBall = new Ball();
+
+
 
             GameView.SetLayoutBounds(PlayerPaddle.paddleObj, new Rect(0.5, 0.5, 125, 25));
             GameView.SetLayoutFlags(PlayerPaddle.paddleObj, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
@@ -72,14 +76,14 @@ namespace BreakoutProject2026
 
         {
 
-            playerPosition.Text = "X: " + playerBall.TranslationX + ", Y: " + playerBall.TranslationY;
+            playerPosition.Text = "X: " + playerBall.ballImage.TranslationX + ", Y: " + playerBall.ballImage.TranslationY;
 
 
-            if (playerBall.TranslationX > wallsWidth || playerBall.TranslationX < -wallsWidth)
+            if (playerBall.ballImage.TranslationX > wallsWidth || playerBall.ballImage.TranslationX < -wallsWidth)
             {
                 BounceProtoype("X");
             }
-            else if (playerBall.TranslationY > wallsHeight || playerBall.TranslationY < -wallsHeight)
+            else if (playerBall.ballImage.TranslationY > wallsHeight || playerBall.ballImage.TranslationY < -wallsHeight)
             {
                 BounceProtoype("Y");
             }
@@ -94,7 +98,7 @@ namespace BreakoutProject2026
 
             _gameTime += 1;
 
-            playerBall.TranslateToAsync((playerBall.TranslationX + (velocityX * _gameSpeed)), (playerBall.TranslationY + (velocityY * _gameSpeed)), 1);
+            playerBall.ballImage.TranslateToAsync((playerBall.ballImage.TranslationX + (velocityX * _gameSpeed)), (playerBall.ballImage.TranslationY + (velocityY * _gameSpeed)), 1);
 
         }
 
