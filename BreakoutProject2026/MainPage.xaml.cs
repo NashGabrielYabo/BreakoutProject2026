@@ -21,24 +21,22 @@ namespace BreakoutProject2026
         bool _gameRunning = false;
 
         bool _setPaddle = false;
-        Rectangle CurrentPaddle;
-        Paddle paddleHandeller = new Paddle();
+        Paddle PlayerPaddle;
 
 
         public MainPage()
         {
             InitializeComponent();
 
-            var PaddleObject = paddleHandeller.CreatePaddle();
-            CurrentPaddle = PaddleObject;
+            PlayerPaddle = new Paddle();
 
-            GameView.SetLayoutBounds(CurrentPaddle, new Rect(0.5, 0.5, 125, 25));
-            GameView.SetLayoutFlags(CurrentPaddle, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
+            GameView.SetLayoutBounds(PlayerPaddle.paddleObj, new Rect(0.5, 0.5, 125, 25));
+            GameView.SetLayoutFlags(PlayerPaddle.paddleObj, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
 
-            GameView.Children.Add(PaddleObject);
+            GameView.Children.Add(PlayerPaddle.paddleObj);
             _setPaddle = true;
 
-            PaddleObject.TranslateToAsync(0, 500, 0);
+            PlayerPaddle.paddleObj.TranslateToAsync(0, 0, 0);
 
             _gameTimer = Dispatcher.CreateTimer();
             _gameTimer.Interval = System.TimeSpan.FromMilliseconds(20);
@@ -88,9 +86,10 @@ namespace BreakoutProject2026
 
             if (_setPaddle)
             {
-                paddleHandeller.MovePaddle(CurrentPaddle, paddleXAdjustment, _gameSpeed);
 
-                playerPosition.Text = playerPosition.Text + "/ Paddle X: " + CurrentPaddle.TranslationX + ", Y: " + CurrentPaddle.TranslationY;
+                PlayerPaddle.MovePaddle(paddleXAdjustment, _gameSpeed);
+
+                playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.paddleObj.TranslationX + ", Y: " + PlayerPaddle.paddleObj.TranslationY;
             }
 
             _gameTime += 1;

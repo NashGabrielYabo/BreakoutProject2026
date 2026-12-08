@@ -6,23 +6,25 @@ namespace BreakoutProject2026
     public class Paddle
     {
 
-        public Rectangle CreatePaddle()
+        public Rectangle paddleObj { get; private set; }
+
+        public Paddle()
         {
 
-            Rectangle newPaddle = new Rectangle();
-            newPaddle.Fill = new SolidColorBrush(Colors.White);
-            newPaddle.WidthRequest = 125;
-            newPaddle.HeightRequest = 25;
-            newPaddle.HorizontalOptions = LayoutOptions.Center;
-
-            return newPaddle;
+            paddleObj = new Rectangle
+            {
+                Fill = new SolidColorBrush(Colors.White),
+                WidthRequest = 125,
+                HeightRequest = 25,
+                HorizontalOptions = LayoutOptions.Center
+            };
 
         }
 
-        public void MovePaddle(Rectangle PaddleObj, int paddleXAdjustment, int _gameSpeed)
+        public void MovePaddle(int paddleXAdjustment, int _gameSpeed)
         {
-            PaddleObj.TranslationX = PaddleObj.TranslationX + (paddleXAdjustment * _gameSpeed);
-            PaddleObj.TranslationY = 350;
+            paddleObj.TranslationX = paddleObj.TranslationX + (paddleXAdjustment * _gameSpeed);
+            paddleObj.TranslationY = 0;
         }
 
 

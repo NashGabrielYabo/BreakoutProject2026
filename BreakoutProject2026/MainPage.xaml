@@ -10,7 +10,10 @@ HorizontalOptions="Center">
 
         <ScrollView>
             <AbsoluteLayout
-                x:Name="GameView">
+                x:Name="GameView"
+                WidthRequest="1000"
+                HeightRequest="600"
+                IsClippedToBounds="True">
 
                 <Label Text="Placeholder"
                    FontSize="16"
@@ -33,7 +36,7 @@ HorizontalOptions="Center">
                         AbsoluteLayout.LayoutBounds="0,0.5,25,100"
                         AbsoluteLayout.LayoutFlags="PositionProportional"
                         WidthRequest="100"
-                        HeightRequest="350"
+                        HeightRequest="250"
                          HorizontalOptions="Start"
                          Pressed="LeftButton_Pressed"
                          Released="Button_Released"/>
@@ -42,7 +45,7 @@ HorizontalOptions="Center">
                         AbsoluteLayout.LayoutBounds="1,0.5,25,100"
                         AbsoluteLayout.LayoutFlags="PositionProportional"
                         WidthRequest="100"
-                        HeightRequest="350"
+                        HeightRequest="250"
                          Pressed="RightButton_Pressed"
                         Released="Button_Released"/>
 
