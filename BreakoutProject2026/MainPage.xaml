@@ -11,7 +11,7 @@ HorizontalOptions="Center">
         <ScrollView>
             <AbsoluteLayout
                 x:Name="GameView"
-                WidthRequest="1000"
+                WidthRequest="380"
                 HeightRequest="600"
                 IsClippedToBounds="True">
 

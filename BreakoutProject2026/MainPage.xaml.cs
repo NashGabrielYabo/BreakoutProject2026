@@ -11,10 +11,8 @@ namespace BreakoutProject2026
 
         int _score = 0;
         int _gameTime = 0;
-        int _gameSpeed = 2;
-        int velocityX = 10;
-        int velocityY = 10;
-        int wallsWidth = 680;
+        int _gameSpeed = 1;
+        int wallsWidth = 360;
         int wallsHeight = 380;
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
@@ -24,19 +22,20 @@ namespace BreakoutProject2026
         Paddle PlayerPaddle;
         Ball playerBall;
 
-
         public MainPage()
         {
             InitializeComponent();
 
             PlayerPaddle = new Paddle();
-            playerBall = new Ball();
+            playerBall = new Ball(180, 190);
 
-
+            //GameView.SetLayoutBounds(playerBall.ballImage, new Rect(0.5, 0.5, 35, 35));
+            //GameView.SetLayoutFlags(playerBall.ballImage, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
 
             GameView.SetLayoutBounds(PlayerPaddle.paddleObj, new Rect(0.5, 0.5, 125, 25));
             GameView.SetLayoutFlags(PlayerPaddle.paddleObj, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
 
+            GameView.Children.Add(playerBall.ballImage);
             GameView.Children.Add(PlayerPaddle.paddleObj);
             _setPaddle = true;
 
@@ -59,33 +58,33 @@ namespace BreakoutProject2026
 
         }
 
-        private void BounceProtoype(String Direction)
-        {
-            if (Direction == "X")
-            {
-                velocityX *= -1;
-            }
-            else if (Direction == "Y")
-            {
-                velocityY *= -1;
-            }
-        }
+        //private void BounceProtoype(String Direction)
+        //{
+        //    if (Direction == "X")
+        //    {
+        //        velocityX *= -1;
+        //    }
+        //    else if (Direction == "Y")
+        //    {
+        //        velocityY *= -1;
+        //    }
+        //}
 
         private void GameTick(object sender, EventArgs e)
 
 
         {
 
-            playerPosition.Text = "X: " + playerBall.ballImage.TranslationX + ", Y: " + playerBall.ballImage.TranslationY;
+            playerPosition.Text = "X: " + playerBall.X + ", Y: " + playerBall.Y;
 
 
-            if (playerBall.ballImage.TranslationX > wallsWidth || playerBall.ballImage.TranslationX < -wallsWidth)
+            if (playerBall.X > wallsWidth || playerBall.X < 0)
             {
-                BounceProtoype("X");
+                playerBall.Bounce("X");
             }
-            else if (playerBall.ballImage.TranslationY > wallsHeight || playerBall.ballImage.TranslationY < -wallsHeight)
+            else if (playerBall.Y > wallsHeight || playerBall.Y < 0)
             {
-                BounceProtoype("Y");
+                playerBall.Bounce("Y");
             }
 
             if (_setPaddle)
@@ -98,7 +97,11 @@ namespace BreakoutProject2026
 
             _gameTime += 1;
 
-            playerBall.ballImage.TranslateToAsync((playerBall.ballImage.TranslationX + (velocityX * _gameSpeed)), (playerBall.ballImage.TranslationY + (velocityY * _gameSpeed)), 1);
+            playerBall.Move();
+
+            AbsoluteLayout.SetLayoutBounds(playerBall.ballImage, playerBall.CollisionHitbox);
+
+            // playerBall.ballImage.TranslateToAsync((playerBall.ballImage.TranslationX + (velocityX * _gameSpeed)), (playerBall.ballImage.TranslationY + (velocityY * _gameSpeed)), 1);
 
         }
 
