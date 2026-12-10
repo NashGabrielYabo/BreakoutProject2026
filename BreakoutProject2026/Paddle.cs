@@ -12,8 +12,11 @@ namespace BreakoutProject2026
         public double Width { get; private set; } = 125;
         public double Height { get; private set; } = 25;
 
-        public Paddle()
+        public Paddle(double x, double y)
         {
+
+            X = x;
+            Y = y;
 
             paddleObj = new Rectangle
             {
@@ -32,8 +35,7 @@ namespace BreakoutProject2026
 
         public void MovePaddle(int paddleXAdjustment, int _gameSpeed)
         {
-            paddleObj.TranslationX = paddleObj.TranslationX + (paddleXAdjustment * _gameSpeed);
-            paddleObj.TranslationY = 0;
+            X = X + (paddleXAdjustment * _gameSpeed);
         }
 
 

@@ -13,7 +13,7 @@ namespace BreakoutProject2026
         int _gameTime = 0;
         int _gameSpeed = 1;
         int wallsWidth = 360;
-        int wallsHeight = 380;
+        int wallsHeight = 480;
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
@@ -26,20 +26,18 @@ namespace BreakoutProject2026
         {
             InitializeComponent();
 
-            PlayerPaddle = new Paddle();
+            PlayerPaddle = new Paddle(180, 420);
             playerBall = new Ball(180, 190);
 
             //GameView.SetLayoutBounds(playerBall.ballImage, new Rect(0.5, 0.5, 35, 35));
             //GameView.SetLayoutFlags(playerBall.ballImage, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
 
-            GameView.SetLayoutBounds(PlayerPaddle.paddleObj, new Rect(0.5, 0.5, 125, 25));
-            GameView.SetLayoutFlags(PlayerPaddle.paddleObj, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
+            //GameView.SetLayoutBounds(PlayerPaddle.paddleObj, new Rect(0.5, 0.5, 125, 25));
+            //GameView.SetLayoutFlags(PlayerPaddle.paddleObj, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
 
             GameView.Children.Add(playerBall.ballImage);
             GameView.Children.Add(PlayerPaddle.paddleObj);
             _setPaddle = true;
-
-            PlayerPaddle.paddleObj.TranslateToAsync(0, 0, 0);
 
             _gameTimer = Dispatcher.CreateTimer();
             _gameTimer.Interval = System.TimeSpan.FromMilliseconds(20);
@@ -92,7 +90,14 @@ namespace BreakoutProject2026
 
                 PlayerPaddle.MovePaddle(paddleXAdjustment, _gameSpeed);
 
-                playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.paddleObj.TranslationX + ", Y: " + PlayerPaddle.paddleObj.TranslationY;
+                AbsoluteLayout.SetLayoutBounds(PlayerPaddle.paddleObj, PlayerPaddle.CollisionHitbox);
+
+                playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.X + ", Y: " + PlayerPaddle.Y;
+
+                if (playerBall.CollisionHitbox.IntersectsWith(PlayerPaddle.CollisionHitbox)){
+                    playerBall.Bounce("Y");
+                }
+
             }
 
             _gameTime += 1;
