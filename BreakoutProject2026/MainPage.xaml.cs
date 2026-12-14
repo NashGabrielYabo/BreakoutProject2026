@@ -14,7 +14,6 @@ namespace BreakoutProject2026
         int _gameSpeed = 1;
         int wallsWidth = 360;
 
-
         int wallsHeight = 480;
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
@@ -23,6 +22,7 @@ namespace BreakoutProject2026
         bool _setPaddle = false;
         Paddle PlayerPaddle;
         Ball playerBall;
+        List<Brick> enemyBricks;
 
         public MainPage()
         {
@@ -112,6 +112,10 @@ namespace BreakoutProject2026
 
         }
 
+        private void createBrickStack(int amountOfBricks, double stackHeight)
+        {
+
+        }
         
 
         private void LeftButton_Pressed(object sender, EventArgs e)
@@ -131,8 +135,8 @@ namespace BreakoutProject2026
 
         private void Player_Tapped(object sender, TappedEventArgs e)
         {
+            //Get the position of here the player taps
             Point? relativeToContainerPosition = e.GetPosition((View)sender);
-            paddleTap.Text = ((int)relativeToContainerPosition.Value.X).ToString();
             paddleXAdjustment = ((int)relativeToContainerPosition.Value.X);
 
         }

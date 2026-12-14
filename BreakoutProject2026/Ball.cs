@@ -5,8 +5,8 @@
         public Image ballImage { get; private set; }
         public double X { get; private set; }
         public double Y { get; private set; }
-        public double Width { get; private set; } = 35;
-        public double Height { get; private set; } = 35;
+        public double Width { get; private set; } = 25;
+        public double Height { get; private set; } = 25;
         public int velocityX = 5;
         public int velocityY = 5;
         public Ball(double x, double y)
