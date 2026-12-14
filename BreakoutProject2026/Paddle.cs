@@ -35,7 +35,10 @@ namespace BreakoutProject2026
 
         public void MovePaddle(int paddleXAdjustment, int _gameSpeed)
         {
-            X = X + (paddleXAdjustment * _gameSpeed);
+            //Instantly move to middle
+            X = paddleXAdjustment - (Width/2);
+
+            //X = X + (paddleXAdjustment * _gameSpeed);
         }
 
 

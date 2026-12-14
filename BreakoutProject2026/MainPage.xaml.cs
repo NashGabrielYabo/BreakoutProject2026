@@ -13,6 +13,8 @@ namespace BreakoutProject2026
         int _gameTime = 0;
         int _gameSpeed = 1;
         int wallsWidth = 360;
+
+
         int wallsHeight = 480;
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
@@ -92,7 +94,7 @@ namespace BreakoutProject2026
 
                 AbsoluteLayout.SetLayoutBounds(PlayerPaddle.paddleObj, PlayerPaddle.CollisionHitbox);
 
-                playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.X + ", Y: " + PlayerPaddle.Y;
+                //playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.X + ", Y: " + PlayerPaddle.Y;
 
                 if (playerBall.CollisionHitbox.IntersectsWith(PlayerPaddle.CollisionHitbox)){
                     playerBall.Bounce("Y");
@@ -127,5 +129,12 @@ namespace BreakoutProject2026
             paddleXAdjustment += 25;
         }
 
+        private void Player_Tapped(object sender, TappedEventArgs e)
+        {
+            Point? relativeToContainerPosition = e.GetPosition((View)sender);
+            paddleTap.Text = ((int)relativeToContainerPosition.Value.X).ToString();
+            paddleXAdjustment = ((int)relativeToContainerPosition.Value.X);
+
+        }
     }
 }

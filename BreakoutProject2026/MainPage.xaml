@@ -15,6 +15,10 @@ HorizontalOptions="Center">
                 HeightRequest="600"
                 IsClippedToBounds="True">
 
+                <AbsoluteLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Player_Tapped" />
+                </AbsoluteLayout.GestureRecognizers>
+
                 <Label Text="Placeholder"
                    FontSize="16"
                    AbsoluteLayout.LayoutBounds="0.5,0.1,160,160"
@@ -22,7 +26,14 @@ HorizontalOptions="Center">
                    x:Name="playerPosition"
                    TextColor="White"></Label>
 
-               <!--" <Image
+                <Label Text="Placeholder"
+                     FontSize="16"
+                    AbsoluteLayout.LayoutBounds="0.5,0.3,160,160"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    x:Name="paddleTap"
+                    TextColor="White"></Label>
+
+                <!--" <Image
                 Source="cat.png"
                AbsoluteLayout.LayoutBounds="0.5,0.5,35,35"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
@@ -31,7 +42,7 @@ HorizontalOptions="Center">
                 
                 SemanticProperties.Description="cat ball"
                 x:Name="playerBall"/>
-                -->
+               
 
                 <Button Text="Left"
                         AbsoluteLayout.LayoutBounds="0,0.5,25,100"
@@ -49,6 +60,7 @@ HorizontalOptions="Center">
                         HeightRequest="250"
                          Pressed="RightButton_Pressed"
                         Released="Button_Released"/>
+               -->
 
             </AbsoluteLayout>
         </ScrollView>
