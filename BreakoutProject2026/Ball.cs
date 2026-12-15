@@ -7,8 +7,8 @@
         public double Y { get; private set; }
         public double Width { get; private set; } = 25;
         public double Height { get; private set; } = 25;
-        public int velocityX = 5;
-        public int velocityY = 5;
+        public int velocityX = 4;
+        public int velocityY = 4;
         public Ball(double x, double y)
         {
 

@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Controls;
 using System.Threading;
+using Plugin.Maui.Audio;
 
 namespace BreakoutProject2026
 {
@@ -18,6 +19,8 @@ namespace BreakoutProject2026
         int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
         bool _gameRunning = false;
+        private IAudioPlayer bounceSound;
+        private IAudioPlayer breakSound;
 
         bool _setPaddle = false;
         Paddle PlayerPaddle;
@@ -47,7 +50,7 @@ namespace BreakoutProject2026
             createBrickStack(10, 40);
 
             _gameTimer = Dispatcher.CreateTimer();
-            _gameTimer.Interval = System.TimeSpan.FromMilliseconds(20);
+            _gameTimer.Interval = System.TimeSpan.FromMilliseconds(10);
             _gameTimer.Tick += GameTick;
 
             StartGame();
@@ -91,7 +94,7 @@ namespace BreakoutProject2026
 
                 if (playerBall.CollisionHitbox.IntersectsWith(currentBrick.CollisionHitbox))
                 {
-
+                    PlaySound(bounceSound);
                     if (currentBrick.BreakThrough == false)
                     {
                         playerBall.Bounce("Y");
@@ -107,6 +110,7 @@ namespace BreakoutProject2026
 
                     if (currentBrick.Health <= 0)
                     {
+                        PlaySound(breakSound);
                         destroyedBricks.Add(currentBrick);
                     }
 
@@ -121,12 +125,14 @@ namespace BreakoutProject2026
             }
 
 
-                if (playerBall.X > wallsWidth || playerBall.X < 0)
+            if (playerBall.X > wallsWidth || playerBall.X < 0)
             {
+                PlaySound(bounceSound);
                 playerBall.Bounce("X");
             }
             else if (playerBall.Y > wallsHeight || playerBall.Y < 0)
             {
+                PlaySound(bounceSound);
                 playerBall.Bounce("Y");
             }
 
@@ -140,6 +146,7 @@ namespace BreakoutProject2026
                 //playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.X + ", Y: " + PlayerPaddle.Y;
 
                 if (playerBall.CollisionHitbox.IntersectsWith(PlayerPaddle.CollisionHitbox)){
+                    PlaySound(bounceSound);
                     playerBall.Bounce("Y");
                 }
 
@@ -171,7 +178,28 @@ namespace BreakoutProject2026
             }    
 
         }
-        
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            await Task.Delay(50);
+            if (bounceSound == null)
+            {
+                bounceSound = await LoadSound("bonk.mp3");// https://sounddino.com/en/effects/golf/
+                breakSound = await LoadSound("hit.mp3");// Tabble Slam/Hit - u_x83es4hhhd - pixabay
+            }
+        }
+
+        private async Task<IAudioPlayer> LoadSound(string fileName)
+        {
+            return AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync(fileName));
+        }
+
+        private void PlaySound(IAudioPlayer sound)
+        {
+             sound?.Play();
+        }
+
 
         private void LeftButton_Pressed(object sender, EventArgs e)
         {
