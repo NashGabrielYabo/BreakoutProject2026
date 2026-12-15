@@ -22,7 +22,7 @@ namespace BreakoutProject2026
         bool _setPaddle = false;
         Paddle PlayerPaddle;
         Ball playerBall;
-        List<Brick> enemyBricks;
+        private List<Brick> enemyBricks;
 
         public MainPage()
         {
@@ -30,6 +30,7 @@ namespace BreakoutProject2026
 
             PlayerPaddle = new Paddle(180, 420);
             playerBall = new Ball(180, 190);
+            enemyBricks = new List<Brick>();
 
             //GameView.SetLayoutBounds(playerBall.ballImage, new Rect(0.5, 0.5, 35, 35));
             //GameView.SetLayoutFlags(playerBall.ballImage, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
@@ -40,6 +41,10 @@ namespace BreakoutProject2026
             GameView.Children.Add(playerBall.ballImage);
             GameView.Children.Add(PlayerPaddle.paddleObj);
             _setPaddle = true;
+
+            createBrickStack(10, 10);
+            createBrickStack(10, 25);
+            createBrickStack(10, 40);
 
             _gameTimer = Dispatcher.CreateTimer();
             _gameTimer.Interval = System.TimeSpan.FromMilliseconds(20);
@@ -78,7 +83,45 @@ namespace BreakoutProject2026
             playerPosition.Text = "X: " + playerBall.X + ", Y: " + playerBall.Y;
 
 
-            if (playerBall.X > wallsWidth || playerBall.X < 0)
+            //Collision check ith bricks
+            List<Brick> destroyedBricks = new List<Brick>();
+            foreach (var currentBrick in enemyBricks)
+            {
+                AbsoluteLayout.SetLayoutBounds(currentBrick.brickObj, currentBrick.CollisionHitbox);
+
+                if (playerBall.CollisionHitbox.IntersectsWith(currentBrick.CollisionHitbox))
+                {
+
+                    if (currentBrick.BreakThrough == false)
+                    {
+                        playerBall.Bounce("Y");
+
+                        //Bounce x direction if hit from the side
+                        if (playerBall.CollisionHitbox.Y <= currentBrick.CollisionHitbox.Y)
+                        {
+                            playerBall.Bounce("X");
+                        }
+
+                    }
+                    currentBrick.Health -= 1;
+
+                    if (currentBrick.Health <= 0)
+                    {
+                        destroyedBricks.Add(currentBrick);
+                    }
+
+                }
+
+            }
+
+            foreach (var currentBrick in destroyedBricks)
+            {
+                GameView.Children.Remove(currentBrick.brickObj);
+                enemyBricks.Remove(currentBrick);
+            }
+
+
+                if (playerBall.X > wallsWidth || playerBall.X < 0)
             {
                 playerBall.Bounce("X");
             }
@@ -112,8 +155,20 @@ namespace BreakoutProject2026
 
         }
 
-        private void createBrickStack(int amountOfBricks, double stackHeight)
+        private void createBrickStack(int amountOfBricks, double stackYAxis)
         {
+
+            for (int currentBrick = 0; currentBrick < amountOfBricks; currentBrick++)
+            {
+                //Used to calculate the spacing and size of the bricks
+                double brickWidth = (double)wallsWidth / amountOfBricks;
+
+                var newBrick = new Brick(10 + (brickWidth * currentBrick), stackYAxis, brickWidth - 5, 10);
+                enemyBricks.Add(newBrick);
+                GameView.Children.Add(newBrick.brickObj);
+
+
+            }    
 
         }
         
