@@ -80,10 +80,9 @@ namespace BreakoutProject2026
 
         private void GameTick(object sender, EventArgs e)
 
-
         {
 
-            playerPosition.Text = "X: " + playerBall.X + ", Y: " + playerBall.Y;
+           // playerPosition.Text = "X: " + playerBall.X + ", Y: " + playerBall.Y;
 
 
             //Collision check ith bricks
@@ -92,7 +91,7 @@ namespace BreakoutProject2026
             {
                 AbsoluteLayout.SetLayoutBounds(currentBrick.brickObj, currentBrick.CollisionHitbox);
 
-                if (playerBall.CollisionHitbox.IntersectsWith(currentBrick.CollisionHitbox))
+                if (playerBall.GetNextMove.IntersectsWith(currentBrick.CollisionHitbox))
                 {
                     PlaySound(bounceSound);
                     if (currentBrick.BreakThrough == false)
@@ -100,7 +99,7 @@ namespace BreakoutProject2026
                         playerBall.Bounce("Y");
 
                         //Bounce x direction if hit from the side
-                        if (playerBall.CollisionHitbox.Y <= currentBrick.CollisionHitbox.Y)
+                        if (playerBall.GetNextMove.Y <= currentBrick.CollisionHitbox.Y + currentBrick.Height/2)
                         {
                             playerBall.Bounce("X");
                         }
@@ -120,6 +119,7 @@ namespace BreakoutProject2026
 
             foreach (var currentBrick in destroyedBricks)
             {
+                _score += 1;
                 GameView.Children.Remove(currentBrick.brickObj);
                 enemyBricks.Remove(currentBrick);
             }
@@ -166,6 +166,7 @@ namespace BreakoutProject2026
                         //Hit left side of paddle
                         if (toMiddleDist <= 0.5)
                         {
+                            //Change from 0 - 1 of closeness to middle of the paddle
                             toMiddleDist *= 2;
 
                             changeY = 4 + (4 * (toMiddleDist));
@@ -201,6 +202,7 @@ namespace BreakoutProject2026
             _gameTime += 1;
 
             playerBall.Move();
+            playerScore.Text = "Score: " + _score;
 
             AbsoluteLayout.SetLayoutBounds(playerBall.ballImage, playerBall.CollisionHitbox);
 

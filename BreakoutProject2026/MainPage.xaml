@@ -8,11 +8,31 @@ StrokeThickness="4"
 Background="Black"
 HorizontalOptions="Center">
 
-        <ScrollView>
+        <VerticalStackLayout Padding="5"
+                 Spacing="5"
+                 HorizontalOptions="Center">
+
+            <Label Text="wawa ball"
+                FontSize="18"
+                 HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto"
+                HorizontalOptions="Center"
+                ColumnSpacing="10">
+
+                <Label x:Name="playerScore"
+                 Text="Score: "
+                 FontSize="10"
+                 Grid.Column="1"
+                 VerticalOptions="Start"/>
+
+            </Grid>
+
+
             <AbsoluteLayout
                 x:Name="GameView"
                 WidthRequest="380"
-                HeightRequest="600"
+                HeightRequest="560"
                 IsClippedToBounds="True"
                 BackgroundColor="DarkBlue">
 
@@ -20,14 +40,14 @@ HorizontalOptions="Center">
                     <TapGestureRecognizer Tapped="Player_Tapped" />
                 </AbsoluteLayout.GestureRecognizers>
 
-                <Label Text="Placeholder"
+                <!--"<Label Text="Placeholder"
                    FontSize="16"
                    AbsoluteLayout.LayoutBounds="0.5,0.1,160,160"
                    AbsoluteLayout.LayoutFlags="PositionProportional"
                    x:Name="playerPosition"
                    TextColor="White"></Label>
 
-                <!--" <Image
+                 <Image
                 Source="cat.png"
                AbsoluteLayout.LayoutBounds="0.5,0.5,35,35"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
@@ -57,7 +77,8 @@ HorizontalOptions="Center">
                -->
 
             </AbsoluteLayout>
-        </ScrollView>
+            
+        </VerticalStackLayout>
 
     </Border>
 
