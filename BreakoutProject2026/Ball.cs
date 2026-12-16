@@ -7,8 +7,8 @@
         public double Y { get; private set; }
         public double Width { get; private set; } = 25;
         public double Height { get; private set; } = 25;
-        public int velocityX = 4;
-        public int velocityY = 4;
+        public double velocityX { get; private set; } = 4;
+        public double velocityY { get; private set; } = 4;
         public Ball(double x, double y)
         {
 
@@ -31,10 +31,20 @@
             get { return new Rect(X, Y, Width, Height); }
         }
 
+        public Rect GetNextMove
+        {
+            get { return new Rect(X + velocityX, Y + velocityY, Width, Height); }
+        }
+
         public void Move()
         {
             X += velocityX;
             Y += velocityY;
+        }
+        public void ChangeAngle(double calcX, double calcY)
+        {
+            velocityX = calcX;
+            velocityY = calcY;
         }
         public void Bounce(String Direction)
         {

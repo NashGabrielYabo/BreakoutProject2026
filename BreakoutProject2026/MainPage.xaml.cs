@@ -125,12 +125,12 @@ namespace BreakoutProject2026
             }
 
 
-            if (playerBall.X > wallsWidth || playerBall.X < 0)
+            if (playerBall.GetNextMove.X > wallsWidth || playerBall.GetNextMove.X < 0)
             {
                 PlaySound(bounceSound);
                 playerBall.Bounce("X");
             }
-            else if (playerBall.Y > wallsHeight || playerBall.Y < 0)
+            else if (playerBall.GetNextMove.Y > wallsHeight || playerBall.GetNextMove.Y < 0)
             {
                 PlaySound(bounceSound);
                 playerBall.Bounce("Y");
@@ -145,9 +145,55 @@ namespace BreakoutProject2026
 
                 //playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.X + ", Y: " + PlayerPaddle.Y;
 
-                if (playerBall.CollisionHitbox.IntersectsWith(PlayerPaddle.CollisionHitbox)){
+                if (playerBall.GetNextMove.IntersectsWith(PlayerPaddle.CollisionHitbox)){
                     PlaySound(bounceSound);
-                    playerBall.Bounce("Y");
+
+                    //Check if hit the side of the paddle
+                    if (playerBall.GetNextMove.Y >= (PlayerPaddle.Y - PlayerPaddle.Height/2))
+                    {
+                        playerBall.Bounce("X");
+                        playerBall.Bounce("Y");
+                    }
+                    else
+                    {
+                        double paddleMid = PlayerPaddle.X;
+                        double changeX = 4;
+                        double changeY = 4;
+
+                        double collideDistance = playerBall.X - (paddleMid);
+                        double toMiddleDist = collideDistance / (PlayerPaddle.Width);
+
+                        //Hit left side of paddle
+                        if (toMiddleDist <= 0.5)
+                        {
+                            toMiddleDist *= 2;
+
+                            changeY = 4 + (4 * (toMiddleDist));
+                            changeX = -(4 - (4 * (toMiddleDist)));
+                        }
+
+                        //Hit right side of paddle
+                        if (toMiddleDist > 0.5)
+                        {
+                            //Starts from the middle so have to subtract the length of the paddle from the hit distance
+                            toMiddleDist = (1 - toMiddleDist) * 2;
+
+                            changeY = 4 + (4 * (toMiddleDist));
+                            changeX = 4 - (4 * (toMiddleDist));
+                        }
+
+                        //if (toMiddleDist < -0.5)
+                        //{
+                        //    changeY = 4 + (4 * (-toMiddleDist));
+                        //    changeX = -4 + (4 * (-toMiddleDist));
+                        //}
+
+                        playerBall.ChangeAngle(changeX, changeY);
+
+                        playerBall.Bounce("Y");
+
+                    }
+
                 }
 
             }
