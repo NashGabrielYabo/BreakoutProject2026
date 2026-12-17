@@ -61,9 +61,14 @@ namespace BreakoutProject2026
             _gameTimer?.Start();
         }
 
-        private void EndGame()
+        private void StartLevel()
         {
 
+        }
+
+        private void EndLevel()
+        {
+            _gameRunning = false;
         }
 
         //private void BounceProtoype(String Direction)
@@ -82,132 +87,142 @@ namespace BreakoutProject2026
 
         {
 
-           // playerPosition.Text = "X: " + playerBall.X + ", Y: " + playerBall.Y;
-
-
-            //Collision check ith bricks
-            List<Brick> destroyedBricks = new List<Brick>();
-            foreach (var currentBrick in enemyBricks)
+            if (_gameRunning)
             {
-                AbsoluteLayout.SetLayoutBounds(currentBrick.brickObj, currentBrick.CollisionHitbox);
+                // playerPosition.Text = "X: " + playerBall.X + ", Y: " + playerBall.Y;
 
-                if (playerBall.GetNextMove.IntersectsWith(currentBrick.CollisionHitbox))
+                //Collision check ith bricks
+                List<Brick> destroyedBricks = new List<Brick>();
+                foreach (var currentBrick in enemyBricks)
+                {
+                    AbsoluteLayout.SetLayoutBounds(currentBrick.brickObj, currentBrick.CollisionHitbox);
+
+                    if (playerBall.GetNextMove.IntersectsWith(currentBrick.CollisionHitbox))
+                    {
+                        PlaySound(bounceSound);
+                        if (currentBrick.BreakThrough == false)
+                        {
+                            playerBall.Bounce("Y");
+
+                            //Bounce x direction if hit from the side
+                            if (playerBall.GetNextMove.Y <= currentBrick.CollisionHitbox.Y + currentBrick.Height / 2)
+                            {
+                                playerBall.Bounce("X");
+                            }
+
+                        }
+                        currentBrick.Health -= 1;
+
+                        if (currentBrick.Health <= 0)
+                        {
+                            PlaySound(breakSound);
+                            destroyedBricks.Add(currentBrick);
+                        }
+
+                    }
+
+                }
+
+                foreach (var currentBrick in destroyedBricks)
+                {
+                    _score += 1;
+                    GameView.Children.Remove(currentBrick.brickObj);
+                    enemyBricks.Remove(currentBrick);
+                }
+
+
+                if (playerBall.GetNextMove.X > wallsWidth || playerBall.GetNextMove.X < 0)
                 {
                     PlaySound(bounceSound);
-                    if (currentBrick.BreakThrough == false)
-                    {
-                        playerBall.Bounce("Y");
+                    playerBall.Bounce("X");
+                }
+                else if (playerBall.GetNextMove.Y < 0)
+                {
+                    PlaySound(bounceSound);
+                    playerBall.Bounce("Y");
+                }
 
-                        //Bounce x direction if hit from the side
-                        if (playerBall.GetNextMove.Y <= currentBrick.CollisionHitbox.Y + currentBrick.Height/2)
+                if (_setPaddle)
+                {
+
+                    PlayerPaddle.MovePaddle(paddleXAdjustment, _gameSpeed);
+
+                    AbsoluteLayout.SetLayoutBounds(PlayerPaddle.paddleObj, PlayerPaddle.CollisionHitbox);
+
+                    //playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.X + ", Y: " + PlayerPaddle.Y;
+
+                    if (playerBall.GetNextMove.IntersectsWith(PlayerPaddle.CollisionHitbox))
+                    {
+                        PlaySound(bounceSound);
+
+                        //Check if hit the side of the paddle
+                        if (playerBall.GetNextMove.Y >= (PlayerPaddle.Y - PlayerPaddle.Height / 4))
                         {
                             playerBall.Bounce("X");
+                            playerBall.Bounce("Y");
                         }
-
-                    }
-                    currentBrick.Health -= 1;
-
-                    if (currentBrick.Health <= 0)
-                    {
-                        PlaySound(breakSound);
-                        destroyedBricks.Add(currentBrick);
-                    }
-
-                }
-
-            }
-
-            foreach (var currentBrick in destroyedBricks)
-            {
-                _score += 1;
-                GameView.Children.Remove(currentBrick.brickObj);
-                enemyBricks.Remove(currentBrick);
-            }
-
-
-            if (playerBall.GetNextMove.X > wallsWidth || playerBall.GetNextMove.X < 0)
-            {
-                PlaySound(bounceSound);
-                playerBall.Bounce("X");
-            }
-            else if (playerBall.GetNextMove.Y > wallsHeight || playerBall.GetNextMove.Y < 0)
-            {
-                PlaySound(bounceSound);
-                playerBall.Bounce("Y");
-            }
-
-            if (_setPaddle)
-            {
-
-                PlayerPaddle.MovePaddle(paddleXAdjustment, _gameSpeed);
-
-                AbsoluteLayout.SetLayoutBounds(PlayerPaddle.paddleObj, PlayerPaddle.CollisionHitbox);
-
-                //playerPosition.Text = playerPosition.Text + "/ Paddle X: " + PlayerPaddle.X + ", Y: " + PlayerPaddle.Y;
-
-                if (playerBall.GetNextMove.IntersectsWith(PlayerPaddle.CollisionHitbox)){
-                    PlaySound(bounceSound);
-
-                    //Check if hit the side of the paddle
-                    if (playerBall.GetNextMove.Y >= (PlayerPaddle.Y - PlayerPaddle.Height/2))
-                    {
-                        playerBall.Bounce("X");
-                        playerBall.Bounce("Y");
-                    }
-                    else
-                    {
-                        double paddleMid = PlayerPaddle.X;
-                        double changeX = 4;
-                        double changeY = 4;
-
-                        double collideDistance = playerBall.X - (paddleMid);
-                        double toMiddleDist = collideDistance / (PlayerPaddle.Width);
-
-                        //Hit left side of paddle
-                        if (toMiddleDist <= 0.5)
+                        else
                         {
-                            //Change from 0 - 1 of closeness to middle of the paddle
-                            toMiddleDist *= 2;
+                            double paddleMid = PlayerPaddle.X;
+                            double changeX = 4;
+                            double changeY = 4;
 
-                            changeY = 4 + (4 * (toMiddleDist));
-                            changeX = -(4 - (4 * (toMiddleDist)));
+                            //Get middle of the player ball
+                            double collideDistance = (playerBall.X) - (paddleMid);
+                            double toMiddleDist = collideDistance / (PlayerPaddle.Width);
+
+                            bouncePos.Text = (collideDistance / (PlayerPaddle.Width)).ToString();
+
+                            //Hit left side of paddle
+                            if (toMiddleDist <= 0.5)
+                            {
+                                //Change from 0 - 1 of closeness to middle of the paddle
+                                toMiddleDist *= 2;
+
+                                changeY = 4 + (4 * (toMiddleDist));
+                                changeX = -4 + (4 * (toMiddleDist));
+
+                            }
+                            //Hit right side of paddle
+                            else if (toMiddleDist > 0.5)
+                            {
+                                //Starts from the middle so have to subtract the length of the paddle from the hit distance
+                                toMiddleDist = (1 - toMiddleDist) * 2;
+
+                                changeY = 4 + (4 * (toMiddleDist));
+                                changeX = 4 - (4 * (toMiddleDist));
+                            }
+
+                            //if (toMiddleDist < -0.5)
+                            //{
+                            //    changeY = 4 + (4 * (-toMiddleDist));
+                            //    changeX = -4 + (4 * (-toMiddleDist));
+                            //}
+
+                            playerBall.ChangeAngle(changeX, changeY);
+
+                            playerBall.Bounce("Y");
+
                         }
-
-                        //Hit right side of paddle
-                        if (toMiddleDist > 0.5)
-                        {
-                            //Starts from the middle so have to subtract the length of the paddle from the hit distance
-                            toMiddleDist = (1 - toMiddleDist) * 2;
-
-                            changeY = 4 + (4 * (toMiddleDist));
-                            changeX = 4 - (4 * (toMiddleDist));
-                        }
-
-                        //if (toMiddleDist < -0.5)
-                        //{
-                        //    changeY = 4 + (4 * (-toMiddleDist));
-                        //    changeX = -4 + (4 * (-toMiddleDist));
-                        //}
-
-                        playerBall.ChangeAngle(changeX, changeY);
-
-                        playerBall.Bounce("Y");
 
                     }
 
                 }
 
+                _gameTime += 1;
+
+                playerBall.Move();
+                playerScore.Text = "Score: " + _score;
+
+                AbsoluteLayout.SetLayoutBounds(playerBall.ballImage, playerBall.CollisionHitbox);
+
+                if (playerBall.GetNextMove.Y > wallsHeight)
+                {
+                    EndLevel();
+                }
+
+                // playerBall.ballImage.TranslateToAsync((playerBall.ballImage.TranslationX + (velocityX * _gameSpeed)), (playerBall.ballImage.TranslationY + (velocityY * _gameSpeed)), 1);
             }
-
-            _gameTime += 1;
-
-            playerBall.Move();
-            playerScore.Text = "Score: " + _score;
-
-            AbsoluteLayout.SetLayoutBounds(playerBall.ballImage, playerBall.CollisionHitbox);
-
-            // playerBall.ballImage.TranslateToAsync((playerBall.ballImage.TranslationX + (velocityX * _gameSpeed)), (playerBall.ballImage.TranslationY + (velocityY * _gameSpeed)), 1);
-
         }
 
         private void createBrickStack(int amountOfBricks, double stackYAxis)
@@ -267,8 +282,14 @@ namespace BreakoutProject2026
         private void Player_Tapped(object sender, TappedEventArgs e)
         {
             //Get the position of here the player taps
-            Point? relativeToContainerPosition = e.GetPosition((View)sender);
-            paddleXAdjustment = ((int)relativeToContainerPosition.Value.X);
+            if (_gameRunning)
+            {
+                Point? relativeToContainerPosition = e.GetPosition((View)sender);
+                paddleXAdjustment = ((int)relativeToContainerPosition.Value.X);
+            } else
+            {
+                _gameRunning = true;
+            }
 
         }
     }

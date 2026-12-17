@@ -20,11 +20,22 @@ HorizontalOptions="Center">
                 HorizontalOptions="Center"
                 ColumnSpacing="10">
 
-                <Label x:Name="playerScore"
+
+                <HorizontalStackLayout Grid.Column="1"
+                           Spacing="2"
+                           VerticalOptions="Center">
+
+                    <Label x:Name="playerScore"
                  Text="Score: "
                  FontSize="10"
-                 Grid.Column="1"
                  VerticalOptions="Start"/>
+
+                    <Label x:Name="bouncePos"
+                         Text="Score: "
+                        FontSize="10"
+                        VerticalOptions="Center"/>
+
+                </HorizontalStackLayout>
 
             </Grid>
 
