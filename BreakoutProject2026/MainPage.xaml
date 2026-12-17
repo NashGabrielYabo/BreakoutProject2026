@@ -30,8 +30,8 @@ HorizontalOptions="Center">
                  FontSize="10"
                  VerticalOptions="Start"/>
 
-                    <Label x:Name="bouncePos"
-                         Text="Score: "
+                    <Label x:Name="levelNumber"
+                         Text="Level [ 1 ]"
                         FontSize="10"
                         VerticalOptions="Center"/>
 
@@ -50,6 +50,17 @@ HorizontalOptions="Center">
                 <AbsoluteLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="Player_Tapped" />
                 </AbsoluteLayout.GestureRecognizers>
+
+                <Label x:Name="gameMessage"
+                     Text="Press to start"
+                     FontSize="20"
+                     TextColor="White"
+                     HorizontalTextAlignment="Center"
+                     VerticalTextAlignment="Center"
+                     ZIndex="10"
+                     InputTransparent="True"
+                     AbsoluteLayout.LayoutBounds="90,140,200,200"
+                     AbsoluteLayout.LayoutFlags="None"/>
 
                 <!--"<Label Text="Placeholder"
                    FontSize="16"

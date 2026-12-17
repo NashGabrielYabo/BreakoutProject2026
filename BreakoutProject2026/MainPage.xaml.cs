@@ -9,22 +9,22 @@ namespace BreakoutProject2026
 {
     public partial class MainPage : ContentPage
     {
+        private int _score = 0;
+        private int _gameTime = 0;
+        private int _gameSpeed = 1;
+        private int _gameLevel = 1;
+        private int wallsWidth = 360;
 
-        int _score = 0;
-        int _gameTime = 0;
-        int _gameSpeed = 1;
-        int wallsWidth = 360;
-
-        int wallsHeight = 480;
-        int paddleXAdjustment;
+        private int wallsHeight = 480;
+        private int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
-        bool _gameRunning = false;
+        private bool _gameRunning = false;
         private IAudioPlayer bounceSound;
         private IAudioPlayer breakSound;
 
-        bool _setPaddle = false;
-        Paddle PlayerPaddle;
-        Ball playerBall;
+        private bool _setPaddle = false;
+        private Paddle PlayerPaddle;
+        private Ball playerBall;
         private List<Brick> enemyBricks;
 
         public MainPage()
@@ -45,10 +45,6 @@ namespace BreakoutProject2026
             GameView.Children.Add(PlayerPaddle.paddleObj);
             _setPaddle = true;
 
-            createBrickStack(10, 10);
-            createBrickStack(10, 25);
-            createBrickStack(10, 40);
-
             _gameTimer = Dispatcher.CreateTimer();
             _gameTimer.Interval = System.TimeSpan.FromMilliseconds(10);
             _gameTimer.Tick += GameTick;
@@ -61,14 +57,73 @@ namespace BreakoutProject2026
             _gameTimer?.Start();
         }
 
-        private void StartLevel()
+        private void StartLevel(int Level)
         {
 
+            //Clear the level if it exists
+
+            List<Brick> destroyedBricks = new List<Brick>();
+            foreach (var currentBrick in enemyBricks)
+            {
+
+                destroyedBricks.Add(currentBrick);
+
+            }
+
+            foreach (var currentBrick in destroyedBricks)
+            {
+                GameView.Children.Remove(currentBrick.brickObj);
+                enemyBricks.Remove(currentBrick);
+            }
+
+            //Reset the score
+
+            _score = 0;
+
+            //Reset the ball starting position and velocity
+
+            playerBall.Reset();
+
+            //Create the brick arrangement for the level
+
+            levelNumber.Text = "Level [ " + Level + " ]";
+
+            if (Level == 1)
+            {
+                createBrickStack(5, 10);
+                createBrickStack(5, 25);
+                createBrickStack(5, 40);
+            }
+            else if (Level == 2)
+            {
+                createBrickStack(10, 10);
+                createBrickStack(10, 25);
+                createBrickStack(10, 40);
+            }
+            else if (Level == 3)
+            {
+                createBrickStack(6, 20);
+                createBrickStack(6, 40);
+                createBrickStack(6, 60);
+                createBrickStack(6, 80);
+                createBrickStack(6, 100);
+            }
         }
 
-        private void EndLevel()
+        private void EndLevel(String endCondition)
         {
             _gameRunning = false;
+
+            gameMessage.IsVisible = true;
+
+            if (endCondition == "Fail")
+            {
+                gameMessage.Text = "The ball reached the bottom! Tap to try again";
+            }
+            else if(endCondition == "Win")
+            {
+                gameMessage.Text = "wawa killed all the bricks! Tap for level " + _gameLevel + "!";
+            }    
         }
 
         //private void BounceProtoype(String Direction)
@@ -171,8 +226,6 @@ namespace BreakoutProject2026
                             double collideDistance = (playerBall.X) - (paddleMid);
                             double toMiddleDist = collideDistance / (PlayerPaddle.Width);
 
-                            bouncePos.Text = (collideDistance / (PlayerPaddle.Width)).ToString();
-
                             //Hit left side of paddle
                             if (toMiddleDist <= 0.5)
                             {
@@ -218,7 +271,13 @@ namespace BreakoutProject2026
 
                 if (playerBall.GetNextMove.Y > wallsHeight)
                 {
-                    EndLevel();
+                    EndLevel("Fail");
+                }
+
+                if (enemyBricks.Count <= 0)
+                {
+                    _gameLevel += 1;
+                    EndLevel("Win");
                 }
 
                 // playerBall.ballImage.TranslateToAsync((playerBall.ballImage.TranslationX + (velocityX * _gameSpeed)), (playerBall.ballImage.TranslationY + (velocityY * _gameSpeed)), 1);
@@ -286,8 +345,11 @@ namespace BreakoutProject2026
             {
                 Point? relativeToContainerPosition = e.GetPosition((View)sender);
                 paddleXAdjustment = ((int)relativeToContainerPosition.Value.X);
-            } else
+            } 
+            else
             {
+                gameMessage.IsVisible = false;
+                StartLevel(_gameLevel);
                 _gameRunning = true;
             }
 

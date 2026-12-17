@@ -5,15 +5,20 @@
         public Image ballImage { get; private set; }
         public double X { get; private set; }
         public double Y { get; private set; }
+        public double defaultX { get; private set; }
+        public double defaultY { get; private set; }
         public double Width { get; private set; } = 25;
         public double Height { get; private set; } = 25;
-        public double velocityX { get; private set; } = 4;
+        public double velocityX { get; private set; } = 0;
         public double velocityY { get; private set; } = 4;
         public Ball(double x, double y)
         {
 
             X = x;
             Y = y;
+
+            defaultX = x;
+            defaultY = y;
 
             ballImage = new Image
             {
@@ -40,6 +45,14 @@
         {
             X += velocityX;
             Y += velocityY;
+        }
+
+        public void Reset()
+        {
+            X = defaultX;
+            Y = defaultY;
+            velocityX = 0;
+            velocityY = 4;
         }
         public void ChangeAngle(double calcX, double calcY)
         {
