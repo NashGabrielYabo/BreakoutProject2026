@@ -43,7 +43,7 @@ HorizontalOptions="Center">
 
 
                     <Label 
-                        Text="Pause: "
+                        Text="Pause:"
                          FontSize="10"
                         VerticalOptions="Start"/>
 
@@ -53,6 +53,17 @@ HorizontalOptions="Center">
                          HorizontalOptions="End"
                             Pressed="PauseButton_Pressed"/>
                     
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Column="3"
+                         Spacing="2"
+                             VerticalOptions="Center">
+                    <Label Text="Sound:"
+                        FontSize="10"
+                        VerticalOptions="Center"/>
+                    <CheckBox x:Name="SoundButton"
+                        IsChecked="True"
+                         CheckedChanged="SoundButton_CheckedChanged"/>
                 </HorizontalStackLayout>
 
             </Grid>

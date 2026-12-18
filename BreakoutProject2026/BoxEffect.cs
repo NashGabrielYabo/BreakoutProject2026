@@ -42,9 +42,14 @@ namespace BreakoutProject2026
             }
             else if (effectType == "Fall")
             {
+                //The random offset of the effect starting position
+                double randomXOffset = random.Next(-40, 40);
+
                 //The random direction the effect goes in
                 double randomX = random.Next(-60, 60);
-                double randomY = random.Next(50,150);
+                double randomY = random.Next(20,100);
+
+                Effect.TranslationX = X + randomXOffset;
 
                 Effect.TranslateToAsync(Effect.TranslationX + randomX, Effect.TranslationY + randomY, 1000);
                 Effect.FadeToAsync(0, 1000);

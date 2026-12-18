@@ -20,6 +20,7 @@ namespace BreakoutProject2026
         IDispatcherTimer _gameTimer;
         private bool _gameRunning = false;
         private bool _gamePaused = false;
+        private bool _audioOn = true;
         private IAudioPlayer bounceSound;
         private IAudioPlayer breakSound;
         private IAudioPlayer loseSound;
@@ -48,6 +49,8 @@ namespace BreakoutProject2026
             _gameTimer = Dispatcher.CreateTimer();
             _gameTimer.Interval = System.TimeSpan.FromMilliseconds(10);
             _gameTimer.Tick += GameTick;
+
+            _audioOn = Preferences.Get("audioOn", true);
 
             StartGame();
         }
@@ -117,9 +120,10 @@ namespace BreakoutProject2026
             }
             else if (Level == 2)
             {
-                createBrickStack(10, 10);
-                createBrickStack(10, 25);
-                createBrickStack(10, 40);
+                createBrickStack(4, 10);
+                createBrickStack(4, 25);
+                createBrickStack(4, 40);
+                createBrickStack(4, 80);
             }
             else if (Level == 3)
             {
@@ -403,7 +407,10 @@ namespace BreakoutProject2026
 
         private void PlaySound(IAudioPlayer sound)
         {
-             sound?.Play();
+            if (_audioOn)
+            {
+                sound?.Play();
+            }
         }
 
 
@@ -447,6 +454,27 @@ namespace BreakoutProject2026
             if (_gameRunning)
             {
                 PauseGame();
+            }
+
+        }
+
+        private void SoundButton_CheckedChanged(object sender, CheckedChangedEventArgs e)
+        {
+            _audioOn = e.Value;
+            Preferences.Set("audioOn", _audioOn);
+            if (!_audioOn)
+            {
+                bounceSound?.Stop();
+                breakSound?.Stop();
+                loseSound?.Stop();
+                winSound?.Stop();
+                soundTrack1?.Pause();
+            } else
+            {
+                if (_gameLevel == 1)
+                {
+                    PlaySound(soundTrack1);
+                }
             }
 
         }
