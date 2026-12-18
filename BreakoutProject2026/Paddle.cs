@@ -5,7 +5,7 @@ namespace BreakoutProject2026
 {
     public class Paddle
     {
-
+        //Class for the players paddle
         public Rectangle paddleObj { get; private set; }
         public double X { get; private set; }
         public double Y { get; private set; }
@@ -28,6 +28,7 @@ namespace BreakoutProject2026
 
         }
 
+        //Current htibox for the players paddle
         public Rect CollisionHitbox
         {
             get { return new Rect(X, Y, Width, Height); }

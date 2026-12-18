@@ -30,7 +30,8 @@ namespace BreakoutProject2026
         private Paddle PlayerPaddle;
         private Ball playerBall;
         private List<Brick> enemyBricks;
-
+        private List<BoxEffect> temporaryEffects;
+        private Random random = new Random();
         public MainPage()
         {
             InitializeComponent();
@@ -38,12 +39,7 @@ namespace BreakoutProject2026
             PlayerPaddle = new Paddle(180, 420);
             playerBall = new Ball(180, 190);
             enemyBricks = new List<Brick>();
-
-            //GameView.SetLayoutBounds(playerBall.ballImage, new Rect(0.5, 0.5, 35, 35));
-            //GameView.SetLayoutFlags(playerBall.ballImage, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
-
-            //GameView.SetLayoutBounds(PlayerPaddle.paddleObj, new Rect(0.5, 0.5, 125, 25));
-            //GameView.SetLayoutFlags(PlayerPaddle.paddleObj, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.PositionProportional);
+            temporaryEffects = new List<BoxEffect>();
 
             GameView.Children.Add(playerBall.ballImage);
             GameView.Children.Add(PlayerPaddle.paddleObj);
@@ -75,6 +71,7 @@ namespace BreakoutProject2026
             }
         }
 
+        //Start a level and adds the bricks
         private void StartLevel(int Level)
         {
 
@@ -140,6 +137,7 @@ namespace BreakoutProject2026
 
             gameMessage.IsVisible = true;
 
+            //Displays differnet text based on the condition the level ended
             if (endCondition == "Fail")
             {
                 gameMessage.Text = "The ball reached the bottom! Tap to try again";
@@ -172,6 +170,8 @@ namespace BreakoutProject2026
 
                 //Collision check ith bricks
                 List<Brick> destroyedBricks = new List<Brick>();
+                List<BoxEffect> destroyedEffects= new List<BoxEffect>();
+
                 foreach (var currentBrick in enemyBricks)
                 {
                     AbsoluteLayout.SetLayoutBounds(currentBrick.brickObj, currentBrick.CollisionHitbox);
@@ -179,6 +179,8 @@ namespace BreakoutProject2026
                     if (playerBall.GetNextMove.IntersectsWith(currentBrick.CollisionHitbox))
                     {
                         PlaySound(bounceSound);
+                        createEffect(playerBall.X, playerBall.Y, "Impact");
+
                         if (currentBrick.BreakThrough == false)
                         {
                             playerBall.Bounce("Y");
@@ -202,22 +204,41 @@ namespace BreakoutProject2026
 
                 }
 
+                //Check if the effects are invisible
+                foreach (var currentEffect in temporaryEffects)
+                {
+                    if (currentEffect.Effect.Opacity <= 0)
+                    {
+                        destroyedEffects.Add(currentEffect);
+                    }
+                }
+
+                //Clear the bricks and add score if destroyed
                 foreach (var currentBrick in destroyedBricks)
                 {
                     _score += 1;
                     GameView.Children.Remove(currentBrick.brickObj);
+                    createEffect(currentBrick.X + currentBrick.Width/2, currentBrick.Y, "Shatter");
                     enemyBricks.Remove(currentBrick);
                 }
 
+                //Clean up the effects after they are invisible
+                foreach (var currentEffect in destroyedEffects)
+                {
+                    GameView.Children.Remove(currentEffect.Effect);
+                    temporaryEffects.Remove(currentEffect);
+                }
 
                 if (playerBall.GetNextMove.X > wallsWidth || playerBall.GetNextMove.X < 0)
                 {
                     PlaySound(bounceSound);
+                    createEffect(playerBall.X, playerBall.Y, "Impact");
                     playerBall.Bounce("X");
                 }
                 else if (playerBall.GetNextMove.Y < 0)
                 {
                     PlaySound(bounceSound);
+                    createEffect(playerBall.X, playerBall.Y, "Impact");
                     playerBall.Bounce("Y");
                 }
 
@@ -233,6 +254,7 @@ namespace BreakoutProject2026
                     if (playerBall.GetNextMove.IntersectsWith(PlayerPaddle.CollisionHitbox))
                     {
                         PlaySound(bounceSound);
+                        createEffect(playerBall.X, playerBall.Y, "Impact");
 
                         //Check if hit the side of the paddle
                         if (playerBall.GetNextMove.Y >= (PlayerPaddle.Y - PlayerPaddle.Height / 4))
@@ -328,6 +350,36 @@ namespace BreakoutProject2026
 
         }
 
+        public void createEffect(double X, double Y, String effectType)
+        {
+            //Effect for hitting objects and ball impacts
+            if (effectType == "Impact")
+            {
+
+                int maxEffects = random.Next(3, 5);
+
+                for (int numOfEffects = 0; numOfEffects < maxEffects; numOfEffects++)
+                { 
+                    var newEffect = new BoxEffect(X, Y, "Scatter");
+                    temporaryEffects.Add(newEffect);
+                    GameView.Children.Add(newEffect.Effect);
+                }
+            //Effect for breaking a brick
+            }else if (effectType == "Shatter")
+            {
+
+                int maxEffects = random.Next(5, 7);
+
+                for (int numOfEffects = 0; numOfEffects < maxEffects; numOfEffects++)
+                {
+                    var newEffect = new BoxEffect(X, Y, "Fall");
+                    temporaryEffects.Add(newEffect);
+                    GameView.Children.Add(newEffect.Effect);
+                }
+
+            }
+        }
+
         protected override async void OnAppearing()
         {
             base.OnAppearing();
@@ -380,6 +432,7 @@ namespace BreakoutProject2026
             } 
             else if (!_gamePaused)
             {
+                //Start the game if it is not already started by tapping
                 gameMessage.IsVisible = false;
                 StartLevel(_gameLevel);
                 _gameRunning = true;
@@ -390,6 +443,7 @@ namespace BreakoutProject2026
         private void PauseButton_Pressed(object sender, EventArgs e)
         {
 
+            //Pauses the game if it is running
             if (_gameRunning)
             {
                 PauseGame();

@@ -1,0 +1,56 @@
+﻿using Microsoft.Maui.Controls.Shapes;
+
+namespace BreakoutProject2026
+{
+    public class BoxEffect
+    {
+        public Rectangle Effect { get; private set; }
+        public double X { get; private set; }
+        public double Y { get; private set; }
+        public double Width { get; private set; } = 15;
+        public double Height { get; private set; } = 15;
+
+        private Random random = new Random();
+        public BoxEffect(double x, double y, String effectType)
+        {
+
+            X = x;
+            Y = y;
+
+            Effect = new Rectangle
+            {
+                Fill = new SolidColorBrush(Colors.White),
+                WidthRequest = Width,
+                HeightRequest = Height,
+                HorizontalOptions = LayoutOptions.Center
+            };
+
+            //Set the translation to the given coordinates
+            Effect.TranslationX = X;
+            Effect.TranslationY = Y;
+
+            //Animate it
+
+            if (effectType == "Scatter")
+            {
+                //The random direction the effect goes in
+                double randomX = random.Next(-50, 50);
+                double randomY = random.Next(-50, 50);
+
+                Effect.TranslateToAsync(Effect.TranslationX + randomX, Effect.TranslationY + randomY, 300);
+                Effect.FadeToAsync(0, 300);
+            }
+            else if (effectType == "Fall")
+            {
+                //The random direction the effect goes in
+                double randomX = random.Next(-60, 60);
+                double randomY = random.Next(50,150);
+
+                Effect.TranslateToAsync(Effect.TranslationX + randomX, Effect.TranslationY + randomY, 1000);
+                Effect.FadeToAsync(0, 1000);
+            }
+
+        }
+
+    }
+}

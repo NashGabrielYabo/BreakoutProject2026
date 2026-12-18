@@ -2,6 +2,7 @@
 {
     public class Ball
     {
+        //Class for the players ball
         public Image ballImage { get; private set; }
         public double X { get; private set; }
         public double Y { get; private set; }
@@ -31,11 +32,13 @@
 
         }
 
+        //Current hitbox for the ball
         public Rect CollisionHitbox
         {
             get { return new Rect(X, Y, Width, Height); }
         }
 
+        //Used to calculate where the ball is in the next tick
         public Rect GetNextMove
         {
             get { return new Rect(X + velocityX, Y + velocityY, Width, Height); }
@@ -47,6 +50,7 @@
             Y += velocityY;
         }
 
+        //Reset to the default position and velocity
         public void Reset()
         {
             X = defaultX;
@@ -54,6 +58,7 @@
             velocityX = 0;
             velocityY = 4;
         }
+        //Manually overrides the velocity for x and y
         public void ChangeAngle(double calcX, double calcY)
         {
             velocityX = calcX;
