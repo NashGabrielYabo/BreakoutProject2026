@@ -19,8 +19,12 @@ namespace BreakoutProject2026
         private int paddleXAdjustment;
         IDispatcherTimer _gameTimer;
         private bool _gameRunning = false;
+        private bool _gamePaused = false;
         private IAudioPlayer bounceSound;
         private IAudioPlayer breakSound;
+        private IAudioPlayer loseSound;
+        private IAudioPlayer winSound;
+        private IAudioPlayer soundTrack1;
 
         private bool _setPaddle = false;
         private Paddle PlayerPaddle;
@@ -57,6 +61,20 @@ namespace BreakoutProject2026
             _gameTimer?.Start();
         }
 
+        private void PauseGame()
+        {
+            if(!_gamePaused)
+            {
+                _gamePaused = true;
+                gameMessage.Text = "GAME PAUSED";
+                gameMessage.IsVisible = true;
+            } else
+            {
+                _gamePaused = false;
+                gameMessage.IsVisible = false;
+            }
+        }
+
         private void StartLevel(int Level)
         {
 
@@ -90,6 +108,12 @@ namespace BreakoutProject2026
 
             if (Level == 1)
             {
+
+                if (!soundTrack1.IsPlaying)
+                {
+                    PlaySound(soundTrack1);
+                }
+
                 createBrickStack(5, 10);
                 createBrickStack(5, 25);
                 createBrickStack(5, 40);
@@ -142,7 +166,7 @@ namespace BreakoutProject2026
 
         {
 
-            if (_gameRunning)
+            if (_gameRunning && !_gamePaused)
             {
                 // playerPosition.Text = "X: " + playerBall.X + ", Y: " + playerBall.Y;
 
@@ -272,12 +296,15 @@ namespace BreakoutProject2026
                 if (playerBall.GetNextMove.Y > wallsHeight)
                 {
                     EndLevel("Fail");
+                    PlaySound(loseSound);
+
                 }
 
                 if (enemyBricks.Count <= 0)
                 {
                     _gameLevel += 1;
                     EndLevel("Win");
+                    PlaySound(winSound);
                 }
 
                 // playerBall.ballImage.TranslateToAsync((playerBall.ballImage.TranslationX + (velocityX * _gameSpeed)), (playerBall.ballImage.TranslationY + (velocityY * _gameSpeed)), 1);
@@ -309,6 +336,11 @@ namespace BreakoutProject2026
             {
                 bounceSound = await LoadSound("bonk.mp3");// https://sounddino.com/en/effects/golf/
                 breakSound = await LoadSound("hit.mp3");// Tabble Slam/Hit - u_x83es4hhhd - pixabay
+                loseSound = await LoadSound("lose.mp3");// ono
+                winSound = await LoadSound("success.mp3");// pixabay
+                soundTrack1= await LoadSound("Terrorgan.mp3");// getsix - terrorgan
+
+                soundTrack1.Volume = 0.5;
             }
         }
 
@@ -341,16 +373,26 @@ namespace BreakoutProject2026
         private void Player_Tapped(object sender, TappedEventArgs e)
         {
             //Get the position of here the player taps
-            if (_gameRunning)
+            if (_gameRunning && !_gamePaused)
             {
                 Point? relativeToContainerPosition = e.GetPosition((View)sender);
                 paddleXAdjustment = ((int)relativeToContainerPosition.Value.X);
             } 
-            else
+            else if (!_gamePaused)
             {
                 gameMessage.IsVisible = false;
                 StartLevel(_gameLevel);
                 _gameRunning = true;
+            }
+
+        }
+
+        private void PauseButton_Pressed(object sender, EventArgs e)
+        {
+
+            if (_gameRunning)
+            {
+                PauseGame();
             }
 
         }

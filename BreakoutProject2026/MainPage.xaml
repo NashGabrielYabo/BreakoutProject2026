@@ -18,7 +18,7 @@ HorizontalOptions="Center">
 
             <Grid ColumnDefinitions="Auto,Auto,Auto,Auto"
                 HorizontalOptions="Center"
-                ColumnSpacing="10">
+                ColumnSpacing="15">
 
 
                 <HorizontalStackLayout Grid.Column="1"
@@ -35,6 +35,24 @@ HorizontalOptions="Center">
                         FontSize="10"
                         VerticalOptions="Center"/>
 
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Column="2"
+                            Spacing="2"
+                        VerticalOptions="End">
+
+
+                    <Label 
+                        Text="Pause: "
+                         FontSize="10"
+                        VerticalOptions="Start"/>
+
+                    <Button Text="O"
+                        WidthRequest="20"
+                        HeightRequest="5"
+                         HorizontalOptions="End"
+                            Pressed="PauseButton_Pressed"/>
+                    
                 </HorizontalStackLayout>
 
             </Grid>
