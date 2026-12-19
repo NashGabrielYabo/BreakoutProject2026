@@ -12,8 +12,9 @@ namespace BreakoutProject2026
         public double Height { get; private set; } = 10;
         public int Health = 1; //Amount of hits a brick can take
         public bool BreakThrough = false; //Ball can go through if set to true, used for glass bricks
+        public bool Explosive = false; //Explodes after being destroyed breaking other bricks near it
 
-        public Brick(double x, double y, double brickWidth, double brickHeight)
+        public Brick(double x, double y, double brickWidth, double brickHeight, char brickType)
         {
 
             X = x;
@@ -29,6 +30,35 @@ namespace BreakoutProject2026
                 HeightRequest = Height,
                 HorizontalOptions = LayoutOptions.Center
             };
+
+            //Change the brick appearance and stats based on the brick type
+            if (brickType == '2')
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.DimGray);
+                Health = 2;
+            }
+            else if (brickType == '3')
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.Grey);
+                Health = 3;
+            }
+            else if (brickType == '4')
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.DarkGray);
+                Health = 4;
+            }
+            else if (brickType == 'G')
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.LightSkyBlue);
+                Health = 1;
+                BreakThrough = true;
+            }
+            else if (brickType == 'E')
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.Red);
+                Health = 1;
+                Explosive = true;
+            }
 
         }
         //Hitbox for the brick

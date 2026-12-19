@@ -114,24 +114,51 @@ namespace BreakoutProject2026
                     PlaySound(soundTrack1);
                 }
 
-                createBrickStack(5, 10);
-                createBrickStack(5, 25);
-                createBrickStack(5, 40);
+                createBrickStack(3, 10, "Default");
+                createBrickStack(3, 25, "010");
             }
             else if (Level == 2)
             {
-                createBrickStack(4, 10);
-                createBrickStack(4, 25);
-                createBrickStack(4, 40);
-                createBrickStack(4, 80);
+                createBrickStack(4, 10, "Default");
+                createBrickStack(4, 25, "1001");
+                createBrickStack(4, 40, "1001");
+                createBrickStack(4, 55, "Default");
             }
             else if (Level == 3)
             {
-                createBrickStack(6, 20);
-                createBrickStack(6, 40);
-                createBrickStack(6, 60);
-                createBrickStack(6, 80);
-                createBrickStack(6, 100);
+                createBrickStack(5, 10, "11011");
+                createBrickStack(5, 25, "02020");
+                createBrickStack(5, 40, "11011");
+            }
+            else if (Level == 4)
+            {
+                createBrickStack(6, 30, "001100");
+                createBrickStack(6, 60, "012210");
+                createBrickStack(6, 90, "001100");
+            }
+            else if (Level == 5)
+            {
+                createBrickStack(6, 15, "GGGGGG");
+                createBrickStack(6, 30, "G2GG2G");
+                createBrickStack(6, 45, "GGGGGG");
+            }
+            else if (Level == 6)
+            {
+                createBrickStack(7, 15, "000G000");
+                createBrickStack(7, 30, "00G2G00");
+                createBrickStack(7, 45, "G12321G");
+                createBrickStack(7, 60, "0112110");
+                createBrickStack(7, 75, "01G0G10");
+                createBrickStack(7, 90, "0G000G0");
+            }
+            else if (Level == 7)
+            {
+                createBrickStack(7, 15, "000G000");
+                createBrickStack(7, 30, "00G2G00");
+                createBrickStack(7, 45, "G12321G");
+                createBrickStack(7, 60, "0112110");
+                createBrickStack(7, 75, "01G0G10");
+                createBrickStack(7, 90, "0G000G0");
             }
         }
 
@@ -337,17 +364,36 @@ namespace BreakoutProject2026
             }
         }
 
-        private void createBrickStack(int amountOfBricks, double stackYAxis)
+        private void createBrickStack(int amountOfBricks, double stackYAxis, String stackLayout)
         {
+
+            //Stacklayout describes the types of bricks used in the certain stack
+            //Different brick types use different letters and numbers
+
+            //Brick key
+            //0 or unused number and key returns no brick
+            //1 Normal brick
+            //2-4 Stronger bricks that take hits based on their brick number
+            //G Glass brick that the ball breaks through
 
             for (int currentBrick = 0; currentBrick < amountOfBricks; currentBrick++)
             {
                 //Used to calculate the spacing and size of the bricks
                 double brickWidth = (double)wallsWidth / amountOfBricks;
 
-                var newBrick = new Brick(10 + (brickWidth * currentBrick), stackYAxis, brickWidth - 5, 10);
-                enemyBricks.Add(newBrick);
-                GameView.Children.Add(newBrick.brickObj);
+                //Default gives the entire stack of bricks as 1
+
+                //If statement checking if its a valid brick
+                if (stackLayout == "Default" || stackLayout[currentBrick].Equals('1') 
+                    || stackLayout[currentBrick].Equals('2') 
+                    || stackLayout[currentBrick].Equals('3')
+                    || stackLayout[currentBrick].Equals('4')
+                    || stackLayout[currentBrick].Equals('G'))
+                {
+                    var newBrick = new Brick(10 + (brickWidth * currentBrick), stackYAxis, brickWidth - 5, 10, stackLayout[currentBrick]);
+                    enemyBricks.Add(newBrick);
+                    GameView.Children.Add(newBrick.brickObj);
+                }
 
 
             }    
@@ -468,9 +514,12 @@ namespace BreakoutProject2026
                 breakSound?.Stop();
                 loseSound?.Stop();
                 winSound?.Stop();
+
+                //Pause the tracks so they continue here they last ended
                 soundTrack1?.Pause();
             } else
             {
+                //Resume level themes if the sound is back on
                 if (_gameLevel == 1)
                 {
                     PlaySound(soundTrack1);
