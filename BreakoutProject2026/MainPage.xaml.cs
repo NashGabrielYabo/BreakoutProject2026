@@ -23,6 +23,8 @@ namespace BreakoutProject2026
         private bool _audioOn = true;
         private IAudioPlayer bounceSound;
         private IAudioPlayer breakSound;
+        private IAudioPlayer explodeSound;
+        private IAudioPlayer damageSound;
         private IAudioPlayer loseSound;
         private IAudioPlayer winSound;
         private IAudioPlayer soundTrack1;
@@ -115,7 +117,7 @@ namespace BreakoutProject2026
                 }
 
                 createBrickStack(3, 10, "Default");
-                createBrickStack(3, 25, "010");
+                createBrickStack(3, 25, "0E0");
             }
             else if (Level == 2)
             {
@@ -126,9 +128,9 @@ namespace BreakoutProject2026
             }
             else if (Level == 3)
             {
-                createBrickStack(5, 10, "11011");
-                createBrickStack(5, 25, "02020");
-                createBrickStack(5, 40, "11011");
+                createBrickStack(5, 10, "10001");
+                createBrickStack(5, 25, "10001");
+                createBrickStack(5, 40, "12021");
             }
             else if (Level == 4)
             {
@@ -144,12 +146,10 @@ namespace BreakoutProject2026
             }
             else if (Level == 6)
             {
-                createBrickStack(7, 15, "000G000");
-                createBrickStack(7, 30, "00G2G00");
-                createBrickStack(7, 45, "G12321G");
-                createBrickStack(7, 60, "0112110");
-                createBrickStack(7, 75, "01G0G10");
-                createBrickStack(7, 90, "0G000G0");
+                createBrickStack(5, 15, "10101");
+                createBrickStack(5, 30, "20202");
+                createBrickStack(5, 45, "30303");
+                createBrickStack(5, 60, "40404");
             }
             else if (Level == 7)
             {
@@ -214,21 +214,33 @@ namespace BreakoutProject2026
 
                         if (currentBrick.BreakThrough == false)
                         {
+
                             playerBall.Bounce("Y");
 
                             //Bounce x direction if hit from the side
                             if (playerBall.GetNextMove.Y <= currentBrick.CollisionHitbox.Y + currentBrick.Height / 2)
                             {
                                 playerBall.Bounce("X");
-                            }
+                            } 
 
                         }
                         currentBrick.Health -= 1;
-
+                        //Check health of brick after damaging it
                         if (currentBrick.Health <= 0)
                         {
                             PlaySound(breakSound);
+                            if (currentBrick.Explosive == true)
+                            {
+                                PlaySound(explodeSound);
+                                createEffect(currentBrick.X + currentBrick.Width / 2, currentBrick.Y, "Explode");
+                            }
                             destroyedBricks.Add(currentBrick);
+                        }
+                        //Change brick color if health didnt reach 0
+                        else if (currentBrick.Health <= 3)
+                        {
+                            PlaySound(damageSound);
+                            currentBrick.ChangeHealthColor();
                         }
 
                     }
@@ -388,7 +400,8 @@ namespace BreakoutProject2026
                     || stackLayout[currentBrick].Equals('2') 
                     || stackLayout[currentBrick].Equals('3')
                     || stackLayout[currentBrick].Equals('4')
-                    || stackLayout[currentBrick].Equals('G'))
+                    || stackLayout[currentBrick].Equals('G')
+                    || stackLayout[currentBrick].Equals('E'))
                 {
                     var newBrick = new Brick(10 + (brickWidth * currentBrick), stackYAxis, brickWidth - 5, 10, stackLayout[currentBrick]);
                     enemyBricks.Add(newBrick);
@@ -414,8 +427,9 @@ namespace BreakoutProject2026
                     temporaryEffects.Add(newEffect);
                     GameView.Children.Add(newEffect.Effect);
                 }
+            }
             //Effect for breaking a brick
-            }else if (effectType == "Shatter")
+            else if (effectType == "Shatter")
             {
 
                 int maxEffects = random.Next(5, 7);
@@ -423,6 +437,28 @@ namespace BreakoutProject2026
                 for (int numOfEffects = 0; numOfEffects < maxEffects; numOfEffects++)
                 {
                     var newEffect = new BoxEffect(X, Y, "Fall");
+                    temporaryEffects.Add(newEffect);
+                    GameView.Children.Add(newEffect.Effect);
+                }
+
+            }
+            //Effect for explosions
+            else if (effectType == "Explode")
+            {
+
+                int maxEffects = random.Next(8, 10);
+                int maxEffects2 = random.Next(4, 6);
+
+                for (int numOfEffects = 0; numOfEffects < maxEffects; numOfEffects++)
+                {
+                    var newEffect = new BoxEffect(X, Y, "ExplosionOuter");
+                    temporaryEffects.Add(newEffect);
+                    GameView.Children.Add(newEffect.Effect);
+                }
+
+                for (int numOfEffects = 0; numOfEffects < maxEffects2; numOfEffects++)
+                {
+                    var newEffect = new BoxEffect(X, Y, "ExplosionInner");
                     temporaryEffects.Add(newEffect);
                     GameView.Children.Add(newEffect.Effect);
                 }
@@ -438,6 +474,8 @@ namespace BreakoutProject2026
             {
                 bounceSound = await LoadSound("bonk.mp3");// https://sounddino.com/en/effects/golf/
                 breakSound = await LoadSound("hit.mp3");// Tabble Slam/Hit - u_x83es4hhhd - pixabay
+                explodeSound = await LoadSound("explode.mp3");// HQ Explosion - Quaker540 (Freesound) - pixabay
+                damageSound = await LoadSound("damage.mp3");// wood block - thomasjaunism (Freesound) - pixabay
                 loseSound = await LoadSound("lose.mp3");// ono
                 winSound = await LoadSound("success.mp3");// pixabay
                 soundTrack1= await LoadSound("Terrorgan.mp3");// getsix - terrorgan
@@ -512,6 +550,7 @@ namespace BreakoutProject2026
             {
                 bounceSound?.Stop();
                 breakSound?.Stop();
+                explodeSound?.Stop();
                 loseSound?.Stop();
                 winSound?.Stop();
 

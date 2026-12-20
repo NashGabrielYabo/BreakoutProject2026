@@ -34,12 +34,12 @@ namespace BreakoutProject2026
             //Change the brick appearance and stats based on the brick type
             if (brickType == '2')
             {
-                brickObj.Fill = new SolidColorBrush(Colors.DimGray);
+                brickObj.Fill = new SolidColorBrush(Colors.Grey);
                 Health = 2;
             }
             else if (brickType == '3')
             {
-                brickObj.Fill = new SolidColorBrush(Colors.Grey);
+                brickObj.Fill = new SolidColorBrush(Colors.DimGray);
                 Health = 3;
             }
             else if (brickType == '4')
@@ -65,6 +65,22 @@ namespace BreakoutProject2026
         public Rect CollisionHitbox
         {
             get { return new Rect(X, Y, Width, Height); }
+        }
+
+        public void ChangeHealthColor()
+        {
+            if (Health == 1)
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.White);
+            }
+            else if (Health == 2)
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.Gray);
+            }
+            else if (Health == 3)
+            {
+                brickObj.Fill = new SolidColorBrush(Colors.DimGray);
+            }
         }
 
     }

@@ -4,6 +4,7 @@ namespace BreakoutProject2026
 {
     public class BoxEffect
     {
+        //Class for temporary rectangles that play animations to act as effects
         public Rectangle Effect { get; private set; }
         public double X { get; private set; }
         public double Y { get; private set; }
@@ -50,6 +51,32 @@ namespace BreakoutProject2026
                 double randomY = random.Next(20,100);
 
                 Effect.TranslationX = X + randomXOffset;
+
+                Effect.TranslateToAsync(Effect.TranslationX + randomX, Effect.TranslationY + randomY, 1000);
+                Effect.FadeToAsync(0, 1000);
+            }
+            else if (effectType == "ExplosionOuter")
+            {
+                Effect.Fill = new SolidColorBrush(Colors.Red);
+                //The random direction the effect goes in
+                double randomX = random.Next(-150, 150);
+                double randomY = random.Next(-150, 150);
+
+                Effect.WidthRequest = 40;
+                Effect.HeightRequest = 40;
+
+                Effect.TranslateToAsync(Effect.TranslationX + randomX, Effect.TranslationY + randomY, 1000);
+                Effect.FadeToAsync(0, 1000);
+            }
+            else if (effectType == "ExplosionInner")
+            {
+                Effect.Fill = new SolidColorBrush(Colors.Yellow);
+                //The random direction the effect goes in
+                double randomX = random.Next(-40, 40);
+                double randomY = random.Next(-40, 40);
+
+                Effect.WidthRequest = 35;
+                Effect.HeightRequest = 35;
 
                 Effect.TranslateToAsync(Effect.TranslationX + randomX, Effect.TranslationY + randomY, 1000);
                 Effect.FadeToAsync(0, 1000);
