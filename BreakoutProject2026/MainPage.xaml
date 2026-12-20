@@ -80,7 +80,16 @@ HorizontalOptions="Center">
                     <TapGestureRecognizer Tapped="Player_Tapped" />
                 </AbsoluteLayout.GestureRecognizers>
 
-                <Label x:Name="gameMessage"
+                <Grid
+                    x:Name="LevelGrid"
+                    HeightRequest="300"
+                    WidthRequest="300"
+                    ZIndex="15"
+                    HorizontalOptions="Center">
+                    
+                </Grid>
+
+                    <Label x:Name="gameMessage"
                      Text="Press to start"
                      FontSize="20"
                      TextColor="White"

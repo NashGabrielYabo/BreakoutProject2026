@@ -67,6 +67,12 @@ namespace BreakoutProject2026
             get { return new Rect(X, Y, Width, Height); }
         }
 
+        //Hitbox for the explosive bricks
+        public Rect ExplosionHitbox
+        {
+            get { return new Rect(X, Y, Width * 2, Height * 2); }
+        }
+
         public void ChangeHealthColor()
         {
             if (Health == 1)

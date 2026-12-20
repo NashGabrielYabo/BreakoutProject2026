@@ -54,6 +54,7 @@ namespace BreakoutProject2026
 
             _audioOn = Preferences.Get("audioOn", true);
 
+            CreateLevelSelect();
             StartGame();
         }
 
@@ -69,10 +70,14 @@ namespace BreakoutProject2026
                 _gamePaused = true;
                 gameMessage.Text = "GAME PAUSED";
                 gameMessage.IsVisible = true;
+
+                LevelGrid.IsVisible = true;
             } else
             {
                 _gamePaused = false;
                 gameMessage.IsVisible = false;
+
+                LevelGrid.IsVisible = false;
             }
         }
 
@@ -81,6 +86,8 @@ namespace BreakoutProject2026
         {
 
             //Clear the level if it exists
+
+            LevelGrid.IsVisible = false;
 
             List<Brick> destroyedBricks = new List<Brick>();
             foreach (var currentBrick in enemyBricks)
@@ -117,7 +124,7 @@ namespace BreakoutProject2026
                 }
 
                 createBrickStack(3, 10, "Default");
-                createBrickStack(3, 25, "0E0");
+                createBrickStack(3, 25, "010");
             }
             else if (Level == 2)
             {
@@ -146,12 +153,26 @@ namespace BreakoutProject2026
             }
             else if (Level == 6)
             {
-                createBrickStack(5, 15, "10101");
-                createBrickStack(5, 30, "20202");
-                createBrickStack(5, 45, "30303");
-                createBrickStack(5, 60, "40404");
+                createBrickStack(5, 30, "1G1G1");
+                createBrickStack(5, 45, "2G2G2");
+                createBrickStack(5, 60, "3G3G3");
             }
             else if (Level == 7)
+            {
+                createBrickStack(7, 15, "0010100");
+                createBrickStack(7, 30, "3330333");
+                createBrickStack(7, 45, "3E303E3");
+            }
+            else if (Level == 8)
+            {
+                createBrickStack(7, 15, "001G100");
+                createBrickStack(7, 30, "011G110");
+                createBrickStack(7, 45, "113G311");
+                createBrickStack(7, 60, "11EGE11");
+                createBrickStack(7, 75, "013G310");
+                createBrickStack(7, 90, "001G100");
+            }
+            else if (Level == 9)
             {
                 createBrickStack(7, 15, "000G000");
                 createBrickStack(7, 30, "00G2G00");
@@ -160,6 +181,27 @@ namespace BreakoutProject2026
                 createBrickStack(7, 75, "01G0G10");
                 createBrickStack(7, 90, "0G000G0");
             }
+            else if (Level == 10)
+            {
+                createBrickStack(8, 15, "44444444");
+                createBrickStack(8, 30, "EEEEEEEE");
+                createBrickStack(8, 45, "G333333G");
+                createBrickStack(8, 60, "G222222G");
+                createBrickStack(8, 75, "G111111G");
+            }
+            else if (Level == 11)
+            {
+                createBrickStack(8, 15, "00EEEE00");
+                createBrickStack(8, 30, "0EEEEEE0");
+                createBrickStack(8, 45, "EEEEEEEE");
+                createBrickStack(8, 60, "EEEEEGGG");
+                createBrickStack(8, 75, "EEEEEGGG");
+                createBrickStack(8, 90, "EEEEEEEE");
+                createBrickStack(8, 105, "EEEEEEEE");
+                createBrickStack(8, 120, "0EEEEEEE");
+                createBrickStack(8, 135, "00EE00EE");
+                createBrickStack(8, 150, "00EE00EE");
+            }    
         }
 
         private void EndLevel(String endCondition)
@@ -233,7 +275,18 @@ namespace BreakoutProject2026
                             {
                                 PlaySound(explodeSound);
                                 createEffect(currentBrick.X + currentBrick.Width / 2, currentBrick.Y, "Explode");
+
+                                //For loop in a for loop to check if the bricks explosion intersects ith other brick hitboxes
+                                foreach (var brickInExplosionRadius in enemyBricks)
+                                {
+                                    if (currentBrick.ExplosionHitbox.IntersectsWith(brickInExplosionRadius.ExplosionHitbox))
+                                    {
+                                        destroyedBricks.Add(brickInExplosionRadius);
+                                    }
+                                }
+
                             }
+
                             destroyedBricks.Add(currentBrick);
                         }
                         //Change brick color if health didnt reach 0
@@ -464,6 +517,36 @@ namespace BreakoutProject2026
                 }
 
             }
+        }
+
+        private void CreateLevelSelect()
+        {
+            //Create the level select using the grid
+            for (int row = 0; row < 4; row++)
+            {
+                LevelGrid.RowDefinitions.Add(new RowDefinition());
+            }
+
+            for (int row = 0; row < 3; row++)
+            {
+                LevelGrid.ColumnDefinitions.Add(new ColumnDefinition());
+            }
+
+            for (int row = 0; row < 4; row++)
+            {
+                for (int column = 0; column < 3; column++)
+                {
+                    Button level = new Button
+                    {
+                        BackgroundColor = Colors.LightBlue,
+                        Text = "Level " + (column+1 + (row * 3))
+                    };
+
+                    LevelGrid.Add(level, column, row);
+
+                }
+            }
+
         }
 
         protected override async void OnAppearing()
