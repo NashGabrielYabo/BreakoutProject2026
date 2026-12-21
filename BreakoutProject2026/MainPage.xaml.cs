@@ -10,7 +10,6 @@ namespace BreakoutProject2026
     public partial class MainPage : ContentPage
     {
         private int _score = 0;
-        private int _gameTime = 0;
         private int _gameSpeed = 1;
         private int _gameLevel = 1;
         private int wallsWidth = 360;
@@ -28,6 +27,8 @@ namespace BreakoutProject2026
         private IAudioPlayer loseSound;
         private IAudioPlayer winSound;
         private IAudioPlayer soundTrack1;
+        private IAudioPlayer soundTrack2;
+        private IAudioPlayer soundTrack3;
 
         private bool _setPaddle = false;
         private Paddle PlayerPaddle;
@@ -39,7 +40,7 @@ namespace BreakoutProject2026
         {
             InitializeComponent();
 
-            PlayerPaddle = new Paddle(180, 420);
+            PlayerPaddle = new Paddle(180, 350);
             playerBall = new Ball(180, 190);
             enemyBricks = new List<Brick>();
             temporaryEffects = new List<BoxEffect>();
@@ -113,7 +114,7 @@ namespace BreakoutProject2026
 
             //Create the brick arrangement for the level
 
-            levelNumber.Text = "Level [ " + Level + " ]";
+            levelNumber.Text = "Level " + Level;
 
             if (Level == 1)
             {
@@ -135,9 +136,9 @@ namespace BreakoutProject2026
             }
             else if (Level == 3)
             {
-                createBrickStack(5, 10, "10001");
+                createBrickStack(5, 10, "12021");
                 createBrickStack(5, 25, "10001");
-                createBrickStack(5, 40, "12021");
+                createBrickStack(5, 40, "10001");
             }
             else if (Level == 4)
             {
@@ -159,9 +160,9 @@ namespace BreakoutProject2026
             }
             else if (Level == 7)
             {
-                createBrickStack(7, 15, "0010100");
-                createBrickStack(7, 30, "3330333");
-                createBrickStack(7, 45, "3E303E3");
+                createBrickStack(7, 15, "001G100");
+                createBrickStack(7, 30, "333G333");
+                createBrickStack(7, 45, "3E3G3E3");
             }
             else if (Level == 8)
             {
@@ -177,7 +178,7 @@ namespace BreakoutProject2026
                 createBrickStack(7, 15, "000G000");
                 createBrickStack(7, 30, "00G2G00");
                 createBrickStack(7, 45, "G12321G");
-                createBrickStack(7, 60, "0112110");
+                createBrickStack(7, 60, "011E110");
                 createBrickStack(7, 75, "01G0G10");
                 createBrickStack(7, 90, "0G000G0");
             }
@@ -201,7 +202,20 @@ namespace BreakoutProject2026
                 createBrickStack(8, 120, "0EEEEEEE");
                 createBrickStack(8, 135, "00EE00EE");
                 createBrickStack(8, 150, "00EE00EE");
-            }    
+            }
+            else if (Level == 12)
+            {
+                createBrickStack(13, 15, "GGG00GGG00G0G");
+                createBrickStack(13, 30, "G0G000G000G0G");
+                createBrickStack(13, 45, "G0G000G000G0G");
+                createBrickStack(13, 60, "GGG000G000G0G");
+                createBrickStack(13, 75, "G0G000G000G0G");
+                createBrickStack(13, 90, "G0G000G000G0G");
+                createBrickStack(13, 105, "G0G000G000GGG");
+                createBrickStack(13, 120, "0000000000000");
+                createBrickStack(13, 135, "4444444444444");
+                createBrickStack(13, 150, "EEEEEEEEEEEEE");
+            }
         }
 
         private void EndLevel(String endCondition)
@@ -213,12 +227,38 @@ namespace BreakoutProject2026
             //Displays differnet text based on the condition the level ended
             if (endCondition == "Fail")
             {
-                gameMessage.Text = "The ball reached the bottom! Tap to try again";
+                gameMessage.Text = "The wawa ball reached the bottom! Tap to try again";
             }
             else if(endCondition == "Win")
             {
-                gameMessage.Text = "wawa killed all the bricks! Tap for level " + _gameLevel + "!";
-            }    
+                if (_gameLevel <= 12)
+                {
+
+                    //Using preferences to save unlocked levels
+                    Preferences.Set("Level " + _gameLevel, true);
+                    //Unlock the next level after beating the previous one
+                    Button getButton = (Button)LevelGrid.ElementAt((_gameLevel-1));
+                    getButton.IsEnabled = true;
+                    getButton.BackgroundColor = Colors.LightBlue;
+
+                    gameMessage.Text = "wawa killed all the bricks! Tap for level " + _gameLevel + "!";
+                }
+                else
+                {
+                    _gameLevel = 1;
+
+                    LevelGrid.IsVisible = false;
+                    _gamePaused = false;
+                    gameMessage.Text = "All stages have been cleared!";
+                }
+                
+            }
+            else if (endCondition == "Change")
+            {
+                LevelGrid.IsVisible = false;
+                _gamePaused = false;
+                gameMessage.Text = "Manually selected level, Tap for level " + _gameLevel + "!";
+            }
         }
 
         //private void BounceProtoype(String Direction)
@@ -404,8 +444,6 @@ namespace BreakoutProject2026
 
                 }
 
-                _gameTime += 1;
-
                 playerBall.Move();
                 playerScore.Text = "Score: " + _score;
 
@@ -522,27 +560,41 @@ namespace BreakoutProject2026
         private void CreateLevelSelect()
         {
             //Create the level select using the grid
-            for (int row = 0; row < 4; row++)
+            for (int row = 0; row < 3; row++)
             {
                 LevelGrid.RowDefinitions.Add(new RowDefinition());
             }
 
-            for (int row = 0; row < 3; row++)
+            for (int row = 0; row < 4; row++)
             {
                 LevelGrid.ColumnDefinitions.Add(new ColumnDefinition());
             }
 
-            for (int row = 0; row < 4; row++)
+            for (int row = 0; row < 3; row++)
             {
-                for (int column = 0; column < 3; column++)
+                for (int column = 0; column < 4; column++)
                 {
                     Button level = new Button
                     {
                         BackgroundColor = Colors.LightBlue,
-                        Text = "Level " + (column+1 + (row * 3))
+                        Text = "Level " + (column+1 + (row * 4))
+                        
                     };
 
                     LevelGrid.Add(level, column, row);
+
+                    level.Pressed += LevelButton_Pressed;
+
+                    //Check if the level is locked or not
+                    if (level.Text == "Level 1" || (Preferences.Get(level.Text, false) == true))
+                    {
+                        level.IsEnabled = true;
+                    }
+                    else
+                    {
+                        level.IsEnabled = false;
+                        level.BackgroundColor = Colors.DarkBlue;
+                    }
 
                 }
             }
@@ -563,6 +615,7 @@ namespace BreakoutProject2026
                 winSound = await LoadSound("success.mp3");// pixabay
                 soundTrack1= await LoadSound("Terrorgan.mp3");// getsix - terrorgan
 
+                soundTrack1.Loop = true;
                 soundTrack1.Volume = 0.5;
             }
         }
@@ -580,21 +633,29 @@ namespace BreakoutProject2026
             }
         }
 
-
-        private void LeftButton_Pressed(object sender, EventArgs e)
+        private void LevelButton_Pressed(object? sender, EventArgs e)
         {
-            paddleXAdjustment = -25;
+            var pressedButton = (Button)sender;
+            String buttonNumber = pressedButton.Text;
+            String[] splitText = buttonNumber.Split(' ');
+            _gameLevel = int.Parse(splitText[1]);
+            EndLevel("Change");
         }
 
-        private void Button_Released(object sender, EventArgs e)
-        {
-            paddleXAdjustment = 0;
-        }
+        //private void LeftButton_Pressed(object sender, EventArgs e)
+        //{
+        //    paddleXAdjustment = -25;
+        //}
 
-        private void RightButton_Pressed(object sender, EventArgs e)
-        {
-            paddleXAdjustment += 25;
-        }
+        //private void Button_Released(object sender, EventArgs e)
+        //{
+        //    paddleXAdjustment = 0;
+        //}
+
+        //private void RightButton_Pressed(object sender, EventArgs e)
+        //{
+        //    paddleXAdjustment += 25;
+        //}
 
         private void Player_Tapped(object sender, TappedEventArgs e)
         {

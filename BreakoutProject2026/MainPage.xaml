@@ -82,8 +82,9 @@ HorizontalOptions="Center">
 
                 <Grid
                     x:Name="LevelGrid"
-                    HeightRequest="300"
-                    WidthRequest="300"
+                    AbsoluteLayout.LayoutBounds="0,80,400,300"
+                    RowSpacing="5"
+                    ColumnSpacing="5"
                     ZIndex="15"
                     HorizontalOptions="Center">
                     
