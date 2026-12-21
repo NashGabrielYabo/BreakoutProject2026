@@ -1,9 +1,10 @@
-﻿using System;
-using System.Runtime.InteropServices;
-using Microsoft.Maui.Controls.Shapes;
+﻿using Java.Util.Logging;
 using Microsoft.Maui.Controls;
-using System.Threading;
+using Microsoft.Maui.Controls.Shapes;
 using Plugin.Maui.Audio;
+using System;
+using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace BreakoutProject2026
 {
@@ -86,6 +87,10 @@ namespace BreakoutProject2026
         private void StartLevel(int Level)
         {
 
+            //Disable the clear data button
+            ClearDataButton.IsVisible = false;
+            ClearDataLabel.IsVisible = false;
+
             //Clear the level if it exists
 
             LevelGrid.IsVisible = false;
@@ -116,13 +121,45 @@ namespace BreakoutProject2026
 
             levelNumber.Text = "Level " + Level;
 
-            if (Level == 1)
+            if (Level <= 4)
             {
+
+                soundTrack2.Pause();
+                soundTrack3.Pause();
 
                 if (!soundTrack1.IsPlaying)
                 {
                     PlaySound(soundTrack1);
                 }
+
+            }
+            else if (Level <= 8)
+            {
+
+                soundTrack1.Pause();
+                soundTrack3.Pause();
+
+                if (!soundTrack2.IsPlaying)
+                {
+                    PlaySound(soundTrack2);
+                }
+
+            }
+            else if (Level <= 12)
+            {
+
+                soundTrack1.Pause();
+                soundTrack2.Pause();
+
+                if (!soundTrack3.IsPlaying)
+                {
+                    PlaySound(soundTrack3);
+                }
+
+            }
+
+            if (Level == 1)
+            {
 
                 createBrickStack(3, 10, "Default");
                 createBrickStack(3, 25, "010");
@@ -614,9 +651,15 @@ namespace BreakoutProject2026
                 loseSound = await LoadSound("lose.mp3");// ono
                 winSound = await LoadSound("success.mp3");// pixabay
                 soundTrack1= await LoadSound("Terrorgan.mp3");// getsix - terrorgan
+                soundTrack2 = await LoadSound("forestfunk.mp3");// Danny Baranowsky - Forest Funk(Ch 1 Light World)
+                soundTrack3 = await LoadSound("stellarlight.mp3");// Yousuke Yasui - STELLAR LIGHT ~Arranged - ESCHATOS OST
 
                 soundTrack1.Loop = true;
                 soundTrack1.Volume = 0.5;
+                soundTrack2.Loop = true;
+                soundTrack2.Volume = 0.5;
+                soundTrack3.Loop = true;
+                soundTrack3.Volume = 0.5;
             }
         }
 
@@ -686,6 +729,24 @@ namespace BreakoutProject2026
 
         }
 
+        private void ClearDataButton_Pressed(object sender, EventArgs e)
+        {
+
+            //Clear preferences data to check if levels lock
+            Preferences.Clear();
+
+            ClearDataButton.IsVisible = false;
+            ClearDataLabel.IsVisible = false;
+
+            //Disable every level but level 1
+            for (int levelButton = 2; levelButton < 12; levelButton++)
+            {
+                Button getButton = (Button)LevelGrid.ElementAt((levelButton - 1));
+                getButton.IsEnabled = false;
+            }
+
+        }
+
         private void SoundButton_CheckedChanged(object sender, CheckedChangedEventArgs e)
         {
             _audioOn = e.Value;
@@ -700,12 +761,28 @@ namespace BreakoutProject2026
 
                 //Pause the tracks so they continue here they last ended
                 soundTrack1?.Pause();
+                soundTrack2?.Pause();
+                soundTrack3?.Pause();
             } else
             {
                 //Resume level themes if the sound is back on
-                if (_gameLevel == 1)
+                if (_gameLevel <= 4)
                 {
+
                     PlaySound(soundTrack1);
+
+                }
+                else if (_gameLevel <= 8)
+                {
+
+                    PlaySound(soundTrack2);
+
+                }
+                else if (_gameLevel <= 12)
+                {
+
+                    PlaySound(soundTrack3);
+
                 }
             }
 
