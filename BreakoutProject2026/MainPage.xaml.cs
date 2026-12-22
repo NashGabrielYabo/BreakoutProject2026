@@ -1,10 +1,4 @@
-﻿using Java.Util.Logging;
-using Microsoft.Maui.Controls;
-using Microsoft.Maui.Controls.Shapes;
-using Plugin.Maui.Audio;
-using System;
-using System.Runtime.InteropServices;
-using System.Threading;
+﻿using Plugin.Maui.Audio;
 
 namespace BreakoutProject2026
 {
